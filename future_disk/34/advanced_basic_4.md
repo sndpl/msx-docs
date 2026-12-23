@@ -8,7 +8,7 @@ zijn, maar dat is niet zo. Na dit deel komen er nog twee
 delen, eentje over data-verplaatsingen en eentje over
 hybride programmeren met Advanced BASIC.
 
-# KARAKTERS
+## KARAKTERS
 
 In normaal BASIC is het niet mogelijk om makkelijk een
 nieuwe karakter te maken. Advanced BASIC heeft hier een

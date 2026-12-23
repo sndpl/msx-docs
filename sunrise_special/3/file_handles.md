@@ -194,7 +194,7 @@ Buffer:         END
 ```
 
 DestDrive is de bestemmingsdrive. De lengte moet kloppen met
-de  originele file. Als de lengte te groot is, krijg je "**\*
+de  originele file. Als de lengte te groot is, krijg je "\*\*\*
 End of file".
 
 Kasper Souren

@@ -231,7 +231,7 @@ worden.  Bijvoorbeeld, door middel van het volgende commando
 worden zowel  de TSR  \`CAPS' ingeladen,  als ook  alle TSR's
 waarvan de bestandsnaam begint met \`DEMO'.
 
-TL CAPS DEMO*
+TL CAPS DEMO\*
 
 \`TL'  betekent \`TSR-Load',  het is  het programma dat de TSR
 laadt en  in het  geheugen plaatst.  Ook onder  BASIC is een

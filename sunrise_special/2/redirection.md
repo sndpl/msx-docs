@@ -38,11 +38,11 @@ verlopen, maar op een andere wijze:
 <   Dit  zorgt  ervoor  dat de  input van  een commando/file
     veranderd  wordt. De  erop volgende  filenaam/device zal
     dan de input van het toetsenbord vervangen.
-> De uitvoer  van een commando zal gestuurd worden naar de
+\>   De uitvoer  van een commando zal gestuurd worden naar de
     filenaam  die erop volgt. De file wordt opnieuw geopend,
     als die  al bestaat,  en er  zal dus  helemaal aan begin
     begonnen worden met de uitgevoerde tekst.
->> De   uitvoer  zal   naar  de  filenaam  gestuurd  worden
+\>>  De   uitvoer  zal   naar  de  filenaam  gestuurd  worden
     gestuurd. Het bestand zal dan gewoon blijven bestaan, de
     uitgevoerde tekst zal ACHTER het bestand komen.
 
@@ -56,7 +56,7 @@ pipelining meer gebruiken.
 
 Voorbeelden:
 
-COPY A:*.\* B:>NUL
+COPY A:\*.\* B:>NUL
 Eigenlijk is dit natuurlijk alleen handig bij 2 drives. Want
 de  melding om  van disk  te wisselen  zal ook  niet op  het
 scherm worden afgedrukt.
@@ -122,7 +122,7 @@ programma's gebruiken en zo'n 55 kB groot is.
 
 Voorbeelden:
 
-ECHO Y|DEL A:*.*>NUL
+ECHO Y|DEL A:\*.\*>NUL
 Nu zal  Y worden  ingevoerd bij de vraag of alle file gewist
 moeten  worden van  drive A:.  Die vraag zal daarbij ook nog
 eens niet op het scherm verschijnen door de redirection naar

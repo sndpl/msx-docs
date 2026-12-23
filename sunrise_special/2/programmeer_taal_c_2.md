@@ -54,7 +54,7 @@ de vele operators die C kent - en er zijn er ruim 40! - zijn
 zelfs voor geoefende C-programmeurs nauwelijks uit het hoofd
 te leren, vandaar dat het gebruik van haakjes, zelfs als dit
 niet  strikt  nodig  is,  vaak is  aan te  raden. De  gewone
-rekenoperaties ('+' '-' '*' '/') hebben echter de prioriteit
+rekenoperaties ('+' '-' '\*' '/') hebben echter de prioriteit
 die je ervan verwacht.
 
 Een grote  bron van  fouten is het verwisselen van de '=' en

@@ -190,7 +190,7 @@ we declareren met bijvoorbeeld:
 FILE *een_file;
 ```
 
-Met de '*'  geven  we  aan  dat  het  een  pointer-variabele
+Met de '\*'  geven  we  aan  dat  het  een  pointer-variabele
 betreft. De variabele hebben we nodig om na het  openen  van
 een file de filepointer te kunnen opslaan; tenslotte  willen
 we het bestand later  nog  kunnen  lezen  of  schrijven,  en
@@ -349,7 +349,7 @@ unlink(filenaam)
 
 Hiermee kan een file 'filenaam' gewist worden. Deze  functie
 is zeer gevaarlijk, omdat (meestal) ook  wildcards  ('?'  of
-'*') zijn toegestaan, en een fout in het programma kan  hier
+'\*') zijn toegestaan, en een fout in het programma kan  hier
 wel heel vervelende gevolgen hebben.  Bij  succes  wordt  de
 waarde 0 teruggegeven, anders -1.
 

@@ -290,7 +290,7 @@ het  in  deze  tekst  na te  maken en  daarna uit  te leggen
 waarvoor  alles  dient. Na  een druk  op de  linker-muisknop
 krijgt u:
 
-DISK SAVE | NAME[        .   ] | DISK LOAD |ABCD|*.*|BAK
+DISK SAVE | NAME[        .   ] | DISK LOAD |ABCD|\*.\*|BAK
 MEM  SAVE | DELETE | MAKE | GE5| MEM  LOAD | FILES  |v^
 
 Disk save - om tekeningen of delen daarvan op disk weg te
@@ -314,7 +314,7 @@ Disk load - idemdito als disk save alleen dan laden
 Mem  load - idemdito als mem save alleen dan laden
             (straks meer hierover!)
 ABCD      - huidige drive kiezen
-*.\*       - alle files (dus ook niet-AGE files)
+\*.\*       - alle files (dus ook niet-AGE files)
 BAK       - om BACK UP files te zien, wanneer een tekening
             onder de zelfde naam wordt gesaved word er auto-
             matisch een back up gemaakt, back ups zijn:
@@ -421,7 +421,7 @@ laden  in  SPEN,  bij  te  werken  en weg  te saven.  Met de
 programma's  DW2BAS.COM  en DB2BAS.COM  kunt u  uw met  SPEN
 gemaakte DB of DW files, (deze files kunt u in een assembler
 in laden  en dan  heeft u de complete sprite data!) omzetten
-naar  sprite-data's in  BASIC. Met de SAMPLE*.\* files kunt u
+naar  sprite-data's in  BASIC. Met de SAMPLE\*.\* files kunt u
 zien hoe het werkt.
 
 ## N A W O O R D

@@ -8,7 +8,7 @@ routine is zo simpel mogelijk gehouden door wildcards etc.
 gewoon niet toe te staan. Het moet echter simpel zijn om de
 wildcard '?' te implementeren.
 
-# DE INVOER
+## DE INVOER
 
 De routine heeft 3 variabelen nodig, namelijk het adres waar
 met zoeken moet worden begonnen (HL), het aantal te

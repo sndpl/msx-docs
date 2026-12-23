@@ -127,7 +127,7 @@ geselecteerd!  (9 is  &B1001, alleen  de onderste  drie bits
 zijn geldig, &B001 is 1!)
 
 Een poort  kan de  waarde 0-255  bevatten, er kan totaal dus
-256*16=4096 kB RAM in een memorymapper, oftewel 4 MB!
+256\*16=4096 kB RAM in een memorymapper, oftewel 4 MB!
 
 Pas  op met het gebruiken van segment 0, zoals je ziet staat
 dit standaard  op page 3, waar het systeem RAM staat. Zou je

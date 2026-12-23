@@ -244,7 +244,7 @@ bijvoorbeeld  eigen definities  of constanten. Wel moet zo'n
 is dus een uitzondering op het bovengenoemde free-format).
 
 De  volgende  regel  is  een  commentaarregel.  De  compiler
-negeert alles tussen '/*' en '*/'.
+negeert alles tussen '/\*' en '\*/'.
 
 Vervolgens staat er
 
@@ -473,7 +473,7 @@ het later over. Dan staat er:
 kwadraat = waarde * waarde;
 ```
 
-De  '*'  betekent  dus  niets anders  dan vermenigvuldiging,
+De  '\*'  betekent  dus  niets anders  dan vermenigvuldiging,
 tenminste als  binaire operator. (Dat wil zeggen dat er twee
 getallen  nodig zijn  bij een  vermenigvuldiging, want  'bi'
 betekent  'twee'.)   Als  unaire  operator  -  'un'  is  '1'

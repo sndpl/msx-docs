@@ -99,7 +99,7 @@ dan gelijk zijn aan vijf maal de screenmode plus:
 4:  sprite-patroon   : sprite$()="..."
 
 Voorbeeld: de  sprite-info tabel  van SCREEN 7 begint dus op
-de waarde die in BASE(5*7+3) staat.
+de waarde die in BASE(5\*7+3) staat.
 
 Je  kunt met  behulp van  deze registers  in SCREEN 0-4 zeer
 veel  schermen  tegelijk  in  het  VRAM  zetten,  omdat  die

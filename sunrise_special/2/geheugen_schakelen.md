@@ -368,7 +368,7 @@ BLOAD"NAAM.BIN",R
 is precies hetzelfde als
 
 BLOAD"NAAM.BIN"
-DEFUSR=PEEK(&HFCBF)+256*PEEK(&HFCC0)
+DEFUSR=PEEK(&HFCBF)+256\*PEEK(&HFCC0)
 U=USR(0)
 
 U begrijpt  dus wel dat elke programmeur die &HFCC0 gebruikt

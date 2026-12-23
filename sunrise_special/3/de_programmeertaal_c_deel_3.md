@@ -114,7 +114,7 @@ pointer, want  'to point' is 'wijzen naar'). Om de variabele
 waarnaar  zo'n pointer  wijst aan  te kunnen  spreken, of  -
 omgekeerd  -  van een  variabele de  verwijzing (d.w.z.  het
 adres) op  te vragen  zijn er  in C  een tweetal operatoren,
-resp.  de '*'  en de '&'. Maar laten eerst eens beginnen met
+resp.  de '\*'  en de '&'. Maar laten eerst eens beginnen met
 het declareren van een pointer. Dit doen we met:
 
 ```
@@ -146,7 +146,7 @@ intptr = &x;
 ```
 
 wijst 'intptr'  dus naar  'x'. Wil  dit enig  nut hebben dan
-moeten  we iets  met die  verwijzing kunnen doen. Met de '*'
+moeten  we iets  met die  verwijzing kunnen doen. Met de '\*'
 operator krijgen  we toegang  tot de  variabele waarnaar  de
 pointer wijst. Na
 
@@ -156,9 +156,9 @@ intptr = &x;
 ```
 
 zal 'x'  dus de  waarde 3  hebben gekregen. Dit is misschien
-een   beetje   verwarrend,   omdat  we   de  '*'   ook  voor
+een   beetje   verwarrend,   omdat  we   de  '\*'   ook  voor
 vermenigvuldiging  wordt gebruikt. Bij een vermenigvuldiging
-heeft  de  '*' twee  waarden nodig  (en is  dus een  binaire
+heeft  de  '\*' twee  waarden nodig  (en is  dus een  binaire
 operator) en als verwijzing slechts 1 (een unaire operator).
 Vergelijk dit  bijvoorbeeld met  de '-'  operator, die zowel
 'negatief  maken' (unair) als 'aftrekken' (binair) betekent.
@@ -210,7 +210,7 @@ array een bijzonder soort pointer is, kunnen we dan pointers
 net zo  gebruiken als  array's?" Het  antwoord hierop luidt:
 ja!  De vierkante  haken zijn  eigenlijk niets anders dan de
 zoveelste operator  in C,  maar dan  eentje die - net als de
-unaire '*' operator - alleen met pointers werkt.
+unaire '\*' operator - alleen met pointers werkt.
 
 Een  bijzonder geval  is als een pointer NERGENS naar wijst.
 Hiermee  wordt   niet  bedoeld:   naar  een   niet-bestaande
@@ -541,7 +541,7 @@ vier karakters en een afsluitende nul.
 
 Binnen  'soundex' zelf  wordt - na de declaraties - eerst de
 char pointer (dit korten we in het vervolg maar af tot: char
-*) 'old_dst'  gelijk gemaakt  aan 'dst'.  (Een afkorting van
+\*) 'old_dst'  gelijk gemaakt  aan 'dst'.  (Een afkorting van
 'destination", oftewel 'bestemming'. Maar goed, "what's in a
 name?")  Dit moeten we doen omdat de pointer 'dst' veranderd
 zal worden  in de  routine, en  we willen de oorspronkelijke
@@ -554,7 +554,7 @@ is gemaakt, zien we:
 if (*src) {
 ```
 
-Met '*src'  halen we  het karakter op waar 'src' naar wijst.
+Met '\*src'  halen we  het karakter op waar 'src' naar wijst.
 Als  dit karakter de waarde nul heeft is de string blijkbaar
 leeg, en hoeft er niets gecodeerd te worden. Met
 
@@ -562,7 +562,7 @@ leeg, en hoeft er niets gecodeerd te worden. Met
 *dst++ = toupper(*src++);
 ```
 
-wordt er 1 karakter van '*src' naar '*dst' gekopieerd, nadat
+wordt er 1 karakter van '\*src' naar '\*dst' gekopieerd, nadat
 het tot hoofdletter is gemaakt. Ook worden beide pointer met
 1 opgehoogd.  Dat is nogal veel voor een enkel statement; zo
 compact programmeren is typisch voor C. Laten we eens kijken
@@ -572,7 +572,7 @@ Om een van char - indien van toepassing - een hoofdletter te
 maken  is de  standaarfunctie 'toupper' gebruikt. Deze heeft
 een char parameter, en ook een char functie-return.
 
-Bij de  '*dst++' en  de '*src++'  moet ik  eerst wat over de
+Bij de  '\*dst++' en  de '\*src++'  moet ik  eerst wat over de
 '++' operator vertellen: het maakt namelijk nogal wat uit of
 de  '++' voor  of na de variabelenaam gebruikt wordt: in het
 verleden waren  we alleen  geinteresseerd wat het effect was
@@ -624,9 +624,9 @@ hoewel niet  echt begrijpelijker.  De meeste  C-programmeurs
 zullen toch de korte methode kiezen.
 
 Even een  technisch puntje:  uit het bovenstaande blijkt dat
-de  operator '++'  eerst wordt uitgevoerd, en daarna de '*'.
+de  operator '++'  eerst wordt uitgevoerd, en daarna de '\*'.
 Je zou  dus kunnen  denken dat de '++' een hogere prioriteit
-heeft  dan de  '*', maar  dit is  niet waar, ze hebben beide
+heeft  dan de  '\*', maar  dit is  niet waar, ze hebben beide
 dezelfde:  alleen  worden  dit  soort unaire  operatoren van
 rechts-naar-links uitgevoerd. Dit lijkt misschien onlogisch,
 maar heeft meestal tot gevolg dat de unaire operator die het

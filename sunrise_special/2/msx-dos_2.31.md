@@ -137,7 +137,7 @@ extensies. Dit  is natuurlijk  naar wens  in te stellen. Het
 gaat  trouwens van minst belangrijke naar belangrijkste. Als
 er  bijv.  een  .GEN-  en  een  .DOC-file  bestaan  wordt de
 .DOC-file ingeladen. Die staat immers iets lager.
->NUL wordt  opgegeven om  de evt.  foutmeldingen niet op het
+\>NUL wordt  opgegeven om  de evt.  foutmeldingen niet op het
 scherm  te laten  komen. Zie  voor meer uitleg de tekst over
 redirection en pipelining op deze disk.
 
