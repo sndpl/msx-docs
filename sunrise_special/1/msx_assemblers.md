@@ -1,6 +1,5 @@
 # A S S E M B L E R S   O P   M S X
 
-
 Het schrijven van machinetaalprogramma's  op  MSX  is  nooit
 echt moeilijk geweest en is daarom ook een prima computer om
 het op te leren. Er is in het verleden al veel geklaagd over
@@ -13,7 +12,6 @@ achterhaalde architektuur heeft).
 Dit verhaal is er op gericht om u kennis te laten maken  met
 de twee meest gebruikte assemblers op MSX.  Deze  assemblers
 zijn WBASS-2 en GEN80.
-
 
 ## G E N   8 0
 
@@ -29,6 +27,7 @@ worden zoals de maximale breedte van een label en dingen met
 betrekking tot de uitvoer.
 
 Voordelen van GEN 80:
+
 - Het is mogelijk om met GEN 80 gebruik te maken van include
 files en van macro files. Vooral  deze  laatste  optie  is
 makkelijk omdat je zo je eigen persoonlijke BIOS bij  kunt
@@ -38,6 +37,7 @@ feitelijk alleen van de hoeveelheid RAM van je computer af
 en van het feit dat er 'maar' 720 kB op 1 disk past.
 
 Nadelen:
+
 - Omdat de assembler  steeds  geladen  moet  worden  is  het
 feitelijk ondoenlijk alleen van disk te  werken  omdat  je
 dan gewoon niets opschiet. Het gebruik van een RAM-disk is
@@ -62,7 +62,6 @@ een grafische mode werken is het gebruik van GEN  80  af  te
 raden om  de  doodsimpele  reden  dat  hij  daar  niet  voor
 geschreven is.
 
-
 ## W B A S S - 2
 
 Dit is bij mijn weten de enige assembler die  speciaal  voor
@@ -77,7 +76,8 @@ staat tegen over dat het gebruik  van  de  memorymapper  een
 fluitje van een cent is.
 
 Voordelen van WBASS-2:
-- Het is een ge�ntegreerd pakket van  ontwikkelsoftware  dat
+
+- Het is een geïntegreerd pakket van  ontwikkelsoftware  dat
 goed met elkaar samenwerkt en waarmee weinig tijd verloren
 gaat aan het omschakelen tussen editten en bv.  het testen
 van een programma.
@@ -109,7 +109,7 @@ Nadelen:
 - Je moet oppassen dat je niet over  je  eigen  source  code
 heen schrijft. (Zie voor meer details bij Tips.)
 - De Z80 mnemonics liggen redelijk goed  vast,  behalve  die
-van  de  instruktie  EX  AF,AF'  Volgens  offici�le  Zilog
+van  de  instruktie  EX  AF,AF'  Volgens  officiële  Zilog
 informatie is deze notatie de enige goeie, maar een aantal
 andere Z80 fabrikanten vond dat zeker niet belangerijk  en
 hebben er EX AF,AF van gemaakt. Om verwarring te voorkomen
@@ -137,10 +137,10 @@ waarmee tussen testen en assembleren geschakeld  kan  worden
 en de sublieme manier van geheugen management dat het pakket
 de gebruiker biedt.
 
-
  Tips voor het gebruik van WBASS-2
 
 Tips voor het instellen van het programma:
+
 - In het laadprogramma wordt op een gegeven moment een
 OUT &HFD instruktie gegeven vlak voordat de WBASS-2  file
 geladen wordt. Deze OUT  bepaald  op  welke  RAM  page het
@@ -182,11 +182,11 @@ het alleen maar ellende veroorzaakt.
 Voor verdere tips moet ik naar  de  uitstekende  handleiding
 verwijzen.
 
-
 ## G E T A L R E P R E S E N T A T I E
 
 Voor Z80 mnemonics  bestaan  4  verschillende  manieren  van
 getalsrepresentatie en wel:
+
 - de binaire      ( 2 tallig stelsel)
 - de oktale       ( 8 tallig stelsel)
 - de decimale     (10 tallig stelsel)
@@ -195,6 +195,7 @@ getalsrepresentatie en wel:
 Het is met een zgn. 'prefix' of 'postfix' mogelijk om aan de
 compiler te vertellen  welk  talstelsel  bedoeld  wordt.  In
 BASIC zijn dit:
+
 - &Bxxxxxxxx voor een binair getal
 - &Oxxx      voor een oktaal getal
 - xx         voor een decimaal getal
@@ -241,7 +242,6 @@ het ' teken achter alle EX AF,AF' instrukties weg  te  halen
 en de hele file is omgezet. Andersom  werkt  dit  natuurlijk
 ook.
 
-
 Uitleg van begrippen die in dit artikel genoemd zijn
 
 Voor het geval je niet weet wat macro's zijn  komt  nu  even
@@ -251,11 +251,10 @@ tijdens het assembleren inplaats van dat  label  een  aantal
 instrukties neer gaat zetten. Meestal gebeurt dit in de vorm
 van een subroutine. Op deze manier voorkom je  dat  je  voor
 elk programma de code  van  eigen  BIOS  routines  hoeft  te
-kopi�ren, maar inplaats daarvan vermeld  je  aleen  de  file
+kopiëren, maar inplaats daarvan vermeld  je  aleen  de  file
 waar je eigen BIOS calls in staan en hoef je alleen nog maar
 de macro in je programma neer te zetten inplaats van de hele
 routine.
-
 
 ## C O N C L U S I E
 

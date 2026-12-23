@@ -1,10 +1,8 @@
 # M E M M A N   2 . 3   I N T R O D U C T I E
 
-
 File : MM23INTRO.TXT c  MST
 Datum: 18 september 1991
 Door : Ries Vriend/Ramon van der Winkel/Robbert Wethmar
-
 
    MST's MemMan 2, de MSX Memory Manager
 
@@ -27,8 +25,9 @@ het  geheugen te  laden zonder  dat ze  elkaar in  de weg
 zitten.    Hierbij   wordt    gedacht   aan    RAMdisk's,
 printerbuffers en op de achtergrond werkende programma's.
 
-Met versie 1 van MemMan - ge�ntroduceerd op 9 september 1990
--  is  de  eerste  doelstelling  bereikt.  Nu  is  de tweede
+Met versie 1 van MemMan - geïntroduceerd op 9 september 1990
+
+- is  de  eerste  doelstelling  bereikt.  Nu  is  de tweede
 doelstelling ook bereikt.
 
 MemMan versie  2 kan  meerdere programma's  'ergens' in  het
@@ -57,7 +56,6 @@ TSR's  bevatten. Het  tweede pakket bevat ontwikkel tools en
 technische documentatie over het programmeren van TSR's. Dit
 laatste pakket is geen Public Domain.
 
-
 Aan MemMan werkten en dachten mee:
 
 Ramon van der Winkel
@@ -68,8 +66,9 @@ Markus The
 en een aantal anderen die met hun opbouwende kritiek MemMan
 hielpen worden tot wat het is.
 
-
-      H E T   C O N F I G U R E R E N
+```
+H E T   C O N F I G U R E R E N
+```
 
 MemMan is er in twee versies: een .BIN en een .COM file. Het
 zal duidelijk  zijn dat  de .BIN versie vanuit BASIC met een
@@ -99,7 +98,7 @@ instellingen veranderd worden:
 
 - Default command line
 Hier  kan de standaard commando-regel ingevoerd worden. Deze
-commando-regel wordt  uitgevoerd nadat  MemMan ge�nstalleerd
+commando-regel wordt  uitgevoerd nadat  MemMan geïnstalleerd
 is.  Na het laden van de .BIN versie van MemMan wordt altijd
 de   standaard   commando-regel  uitgevoerd.   De  standaard
 commando-regel wordt  niet uitgevoerd  indien MemMan  vanuit
@@ -139,11 +138,12 @@ recursiediepte te  verhogen kunnen  deze problemen voorkomen
 worden.  TSR's die  zichzelf aanroepen  dienen dat  - met de
 benodigde recursiediepte - te vermelden in de handleiding.
 
-
-       H E T   I N S T A L L E R E N
+```
+H E T   I N S T A L L E R E N
+```
 
 Om  MemMem  vanuit  MSX-DOS  te  laden  is het  intikken van
-`MEMMAN' achter  de `>'-prompt voldoende. Vanuit BASIC dient
+\`MEMMAN' achter  de \`>'-prompt voldoende. Vanuit BASIC dient
 het commando BLOAD "MEMMAN.BIN",R ingevoerd te worden. Na de
 installatie   van  MemMan  wordt  in  beide  gevallen  BASIC
 gestart,  waarna  de  standaard  commando  regel  uitgevoerd
@@ -157,10 +157,10 @@ ook een  16 kB  segment in  beslag. Hierdoor blijft er onder
 BASIC  en MSXDOS  zoveel mogelijk  geheugen beschikbaar.  De
 ruimte  die  in  het  16  kB  segment over  is wordt  indien
 mogelijk  gebruikt   om  TSR's   in  onder  te  brengen.  De
-hoeveelheid BASIC-geheugen die MemMan gebruikt kan be�nvloed
+hoeveelheid BASIC-geheugen die MemMan gebruikt kan beïnvloed
 worden door middel van het configuratieprogramma CFGMMAN.
 
-Wanneer  MemMan onder  DOS2 ge�nstalleerd wordt blijven alle
+Wanneer  MemMan onder  DOS2 geïnstalleerd wordt blijven alle
 segmenten -  behalve die  ene die  MemMan zelf nodig heeft -
 ook  voor DOS2  beschikbaar. Het is dus zonder meer mogelijk
 eerst MemMan te installeren en daarna een DOS2 RAMdisk.
@@ -168,9 +168,8 @@ eerst MemMan te installeren en daarna een DOS2 RAMdisk.
 Alvorens zichzelf  in het RAM te nestelen controleert MemMan
 natuurlijk  of er  al een  versie van MemMan aanwezig is. In
 dat laatste  geval verschijnen de info-regels, aangevuld met
-de  mededeling  dat  MemMan reeds  ge�nstalleerd is.  Verder
+de  mededeling  dat  MemMan reeds  geïnstalleerd is.  Verder
 gebeurt er niets. De commandoregel wordt gewoon uitgevoerd.
-
 
   Terminate and Stay Resident programma's
 
@@ -194,10 +193,10 @@ er geen geheugenconflicten optreden.
 Dankzij MemMan  is het  mogelijk meerdere  TSR's tegelijk in
 het  geheugen te  hebben, waarbij  elke TSR  maximaal 16  kB
 groot kan  zijn. Op  de standaard  MSX is het laden van meer
-dan  ��n TSR al lastig en alleen mogelijk als de TSR niet al
+dan  één TSR al lastig en alleen mogelijk als de TSR niet al
 te groot  is. Met  de invoering  van MemMan  2 krijgt de MSX
 betere  TSR  mogelijkheden  dan  de  alom  gewaardeerde  PC.
-Bovendien  doen ze  niet onder  voor de `Desktop Accesoires'
+Bovendien  doen ze  niet onder  voor de \`Desktop Accesoires'
 zoals die op de Macintosh en de Atari ST gebruikt worden.
 
 Bij MemMan  worden twee eenvoudige voorbeeld TSR's geleverd.
@@ -210,7 +209,9 @@ zullen  er  echter  meer  en  meer  TSR's  verschijnen,  met
 mogelijkheden waar  de MSX  gebruiker tot  voor kort  alleen
 maar van kon dromen.
 
-        T S R S   L A D E N
+```
+T S R S   L A D E N
+```
 
 TSR  programma's zijn  te herkennen  aan de  extensie van de
 bestandsnaam: ze eindigen op .TSR. Deze files bevatten naast
@@ -227,15 +228,15 @@ Er  mogen  meerdere TSR-bestandsspecificaties  achter elkaar
 worden opgegeven. Indien MSX-DOS2 gebruikt wordt, mag ook de
 subdirectory worden  opgegeven, waaruit  de TSR geladen moet
 worden.  Bijvoorbeeld, door middel van het volgende commando
-worden zowel  de TSR  `CAPS' ingeladen,  als ook  alle TSR's
-waarvan de bestandsnaam begint met `DEMO'.
+worden zowel  de TSR  \`CAPS' ingeladen,  als ook  alle TSR's
+waarvan de bestandsnaam begint met \`DEMO'.
 
 TL CAPS DEMO*
 
-`TL'  betekent `TSR-Load',  het is  het programma dat de TSR
+\`TL'  betekent \`TSR-Load',  het is  het programma dat de TSR
 laadt en  in het  geheugen plaatst.  Ook onder  BASIC is een
 versie  van TSR-Load beschikbaar, zie hiervoor het hoofdstuk
-`MemMan BASIC statements'.
+\`MemMan BASIC statements'.
 
 Zodra TL  de TSR in het geheugen geinstalleerd heeft zal het
 programma  actief worden.  In bovenstaand  voorbeeld wil dat
@@ -253,8 +254,9 @@ bestaande TSR  segmenten aflopen om te zien of er ergens nog
 ruimte  is. De  volgorde waarin  de TSR's geladen worden zal
 dan ook geen invloed hebben op het geheugengebruik.
 
-
-     T S R S   B E K I J K E N
+```
+T S R S   B E K I J K E N
+```
 
 Het is  ten aller tijde mogelijk te kijken welke TSR's er op
 dit  moment in  het geheugen  actief zijn. Daartoe bevat het
@@ -275,8 +277,6 @@ programma's  die direct  met TSR's  samenwerken kunnen  deze
 naam  gebruiken  om  te  zien  of  een TSR  in het  geheugen
 aanwezig is.
 
-
-
   T S R S   V E R W I J D E R E N
 
 Zoals gezegd  is het  ook mogelijk  TSR programma's weer uit
@@ -294,7 +294,7 @@ TK "MJVcapsblink"
 
 Hierbij   dient  de   volledige  naam   van  de  TSR  tussen
 aanhalingstekens  opgegeven  te worden.  Er kunnen  meerdere
-TSR's in  ��n keer  worden verwijderd,  door de namen achter
+TSR's in  één keer  worden verwijderd,  door de namen achter
 elkaar in te voeren. Bijvoorbeeld:
 
 TK "TSR naam 1" "TSR naam 2" "TSR naam 3"
@@ -307,7 +307,6 @@ wel verwijderd  kunnen worden.  Vervolgens kan de TSR met TL
 weer  geladen  worden,  op dezelfde  manier als  het opnieuw
 starten van gewone programma's nog wel eens wil helpen geldt
 dat ook voor TSR's.
-
 
 M E M M A N   B A S I C - S T A T E M E N T S
 
@@ -325,45 +324,44 @@ haken.
 ()", Ronde haken moeten worden ingetikt, evenals leestekens
 en comma's.
 
-
 Commando: TSR-Load
-Syntax:   CMD TL("<filename>",[T],[<N$>],[<F>])
+Syntax:   CMD TL("\<filename>",[T],[\<N$>],[\<F>])
 Soort:    Statement
 Voorbeeld:CMD TL("PB")
 CMD TL("ALARM",T,,A)
 Functie:  Laadt een TSR-bestand in het geheugen.
-<filename> = Naam   van  het   TSR-bestand.  Onder
+\<filename> = Naam   van  het   TSR-bestand.  Onder
            MSX-DOS2 mag  een subdirectory worden
            opgegeven.
 T          = Toon de intro-tekst van de TSR.
-<N$>       = Naam  van een string-variabele waarin
+\<N$>       = Naam  van een string-variabele waarin
            de TSR ID-naam zal worden opgeslagen.
-<F>        = Variabele waarin  een foutcode  wordt
+\<F>        = Variabele waarin  een foutcode  wordt
            opgeslagen.   Indien  deze  variabele
            wordt  weggelaten, zal  in geval  van
            laadfouten   een   standaard   BASIC-
            foutmelding   worden    gegeven.   De
            foutcodes zijn als volgt:
 
-        0 = TSR met succes ingeladen
-        1 = Installatie door de TSR afgebroken
-        2 = Structuurfout in TSR bestand
-        3 = TSR-tabel vol
-        4 = Hook-tabel vol
-        5 = Geen vrij MemMan segment
-        6 = Te weinig vrij BASIC werkgeheugen
-
+```
+0 = TSR met succes ingeladen
+1 = Installatie door de TSR afgebroken
+2 = Structuurfout in TSR bestand
+3 = TSR-tabel vol
+4 = Hook-tabel vol
+5 = Geen vrij MemMan segment
+6 = Te weinig vrij BASIC werkgeheugen
+```
 
 Commando: TSR-Kill
-Syntax:   CMD TK("<TSR ID-naam>")
+Syntax:   CMD TK("\<TSR ID-naam>")
 Soort:    Statement
 Voorbeeld:CMD TK("MJV printbuf")
 Functie:  Verwijdert een TSR uit het geheugen.
-<TSR ID-Naam> = Identificatienaam van de te
+\<TSR ID-Naam> = Identificatienaam van de te
               verwijderen  TSR.  Deze  naam  kan
               worden  opgevraagd door middel van
               TSR-View of Find-TSR.
-
 
 Commando: TSR-View
 Syntax:   CMD TV
@@ -371,18 +369,16 @@ Soort:    Statement
 Functie:  Toont een overzicht van de ID-namen van alle
 actieve TSR's.
 
-
 Commando: Find-TSR name
-Syntax:   ATTR$ FT("<TSR ID-naam>")
+Syntax:   ATTR$ FT("\<TSR ID-naam>")
 Soort:    Functie
 Voorbeeld:IF ATTR$ FT("CAPS") THEN CMD TK("CAPS")
 Functie:  Levert de waarde -1 indien de opgegeven TSR is
-ge�nstalleerd, levert anders de waarde 0.
-<TSR ID-Naam> = Identificatienaam van de TSR.
-
+geïnstalleerd, levert anders de waarde 0.
+\<TSR ID-Naam> = Identificatienaam van de TSR.
 
 Commando: Find-TSR number
-Syntax:   ATTR$ FT(<TSR volgnummer>)
+Syntax:   ATTR$ FT(\<TSR volgnummer>)
 Soort:    Functie
 Voorbeeld:N$ = ATTR$ FT(0)
 Functie:  Levert de  ID-naam van  de TSR  met het  opgegeven

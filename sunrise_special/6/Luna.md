@@ -1,191 +1,182 @@
-                                    L U N A
+# L U N A
 
+## B E T E R E   D I S K - C A C H E
 
-                       B E T E R E   D I S K - C A C H E
+Op Sunrise  Magazine #11  werd DOS2CASH  besproken. Nu is er
+alweer  een veel beter programma om te cachen! Het heet Luna
+\- en heeft volgens mij niet veel met een lunapark te maken -
+en  is  dit  jaar  nog gemaakt.  Het is  dus een  vrij nieuw
+programma.
 
-          Op Sunrise  Magazine #11  werd DOS2CASH  besproken. Nu is er
-          alweer  een veel beter programma om te cachen! Het heet Luna
-          - en heeft volgens mij niet veel met een lunapark te maken -
-          en  is  dit  jaar  nog gemaakt.  Het is  dus een  vrij nieuw
-          programma.
+Het is net als DOS2CASH afkomstig uit Japan, en het komt van
+een reeks  diskettes met allerlei PD programma's uit Japanse
+BBS'en.
 
-          Het is net als DOS2CASH afkomstig uit Japan, en het komt van
-          een reeks  diskettes met allerlei PD programma's uit Japanse
-          BBS'en.
+## H A R D D I S K !
 
+Luna kan  ook de harddisk cachen, en het helpt ook nog! Luna
+vertraagt  wel een beetje bij de eerste keer laden, maar als
+je  iets   uit  het  cache-geheugen  laadt,  gaat  het  echt
+razendsnel.
 
-                               H A R D D I S K !
+Voor  turbo  R  gebruikers is  er het  goede nieuws  dat het
+programma  ook een  soort R800-drive  bevat. Je  kunt nu per
+drive instellen  of er gelezen en geschreven moet worden met
+de R800 mode aan.
 
-          Luna kan  ook de harddisk cachen, en het helpt ook nog! Luna
-          vertraagt  wel een beetje bij de eerste keer laden, maar als
-          je  iets   uit  het  cache-geheugen  laadt,  gaat  het  echt
-          razendsnel.
+## G E H E U G E N   N E M E N
 
-          Voor  turbo  R  gebruikers is  er het  goede nieuws  dat het
-          programma  ook een  soort R800-drive  bevat. Je  kunt nu per
-          drive instellen  of er gelezen en geschreven moet worden met
-          de R800 mode aan.
+Met de  volgende functies  kun je  aangeven hoeveel geheugen
+LUNA.COM moet innemen.
 
+```
+nnnn : Gewoon  een getal  van 80 tot 4096. Dit is de ruimte,
+       in kB's, die Luna gebruikt als cache-geheugen.
+```
 
-                          G E H E U G E N   N E M E N
+Snnn : Hier  geeft  het getal  niet het  aantal kB  dat Luna
+gebruikt,  maar  het  aantal  mapper  segmenten.  Elk
+segment is 16 kB groot.
 
-          Met de  volgende functies  kun je  aangeven hoeveel geheugen
-          LUNA.COM moet innemen.
+Ennnn: Met E wordt de vrije ruimte aangeduid.
 
-          nnnn : Gewoon  een getal  van 80 tot 4096. Dit is de ruimte,
-                 in kB's, die Luna gebruikt als cache-geheugen.
+ESnnn: Hier is  het getal natuurlijk het aantal vrije mapper
+segmenten.
 
-          Snnn : Hier  geeft  het getal  niet het  aantal kB  dat Luna
-                 gebruikt,  maar  het  aantal  mapper  segmenten.  Elk
-                 segment is 16 kB groot.
+De  minimale hoeveelheid  geheugen die  Luna nodig  heeft is
+overigens 80 kB, oftewel 5 segmenten.
 
-          Ennnn: Met E wordt de vrije ruimte aangeduid.
+## C H E C K   T I M E
 
-          ESnnn: Hier is  het getal natuurlijk het aantal vrije mapper
-                 segmenten.
+Met  de letter T kun je een bepaalde tijd opgeven. Deze tijd
+staat voor  een aantal  interrupts. Als je er nu binnen deze
+tijd  al een  disk-aanroep is geweest, controleert Luna niet
+of dezelfde  disk nog in de drive zit. Als je computer op 50
+Hz staat is 50 eenheden uiteraard 1 seconde.
 
-          De  minimale hoeveelheid  geheugen die  Luna nodig  heeft is
-          overigens 80 kB, oftewel 5 segmenten.
+Bijv.  LUNA T300 om bij een computer op 60 Hz pas na (300/60
+=) 5  seconde weer te checken op de bootsector, en bij 50 Hz
+(300/50 =) 6 seconde te wachten.
 
+## F L A S H E N
 
-                              C H E C K   T I M E
+Bij de  optie F  heeft de help-optie (/H of /?) van Luna het
+over   flash  time.  Wat  dit  precies  inhoudt  is  me  nog
+onduidelijk. Ik  vermoed dat  het gewoon het laten knipperen
+van  een aantal LED's bij het weer opnieuw herkennen van een
+disk. In ieder geval geef je met Fnnnnn de tijdsduur van het
+knipperen aan.
 
-          Met  de letter T kun je een bepaalde tijd opgeven. Deze tijd
-          staat voor  een aantal  interrupts. Als je er nu binnen deze
-          tijd  al een  disk-aanroep is geweest, controleert Luna niet
-          of dezelfde  disk nog in de drive zit. Als je computer op 50
-          Hz staat is 50 eenheden uiteraard 1 seconde.
+## L E D S   S P E C I F I C E R E N
 
-          Bijv.  LUNA T300 om bij een computer op 60 Hz pas na (300/60
-          =) 5  seconde weer te checken op de bootsector, en bij 50 Hz
-          (300/50 =) 6 seconde te wachten.
+Bij de opties die hieronder vermeld staan kun je de volgende
+letters gebruiken:
 
+C: CAPS\
+K: KANA; dit is alleen bij Japanse computers van toepassing
+P: PAUSE: alleen bij MSX turbo R\
+T: turbo: idem
 
-                                 F L A S H E N
+Deze staan  voor de  bijbehorende LED's, en als de handeling
+verricht  wordt, worden de LED's aangemaakt als ze aanstaan,
+en uitgemaakt als ze uitstaan. Gewoon geïnverteerd dus.
 
-          Bij de  optie F  heeft de help-optie (/H of /?) van Luna het
-          over   flash  time.  Wat  dit  precies  inhoudt  is  me  nog
-          onduidelijk. Ik  vermoed dat  het gewoon het laten knipperen
-          van  een aantal LED's bij het weer opnieuw herkennen van een
-          disk. In ieder geval geef je met Fnnnnn de tijdsduur van het
-          knipperen aan.
+Met  LC kun je de LED's specificeren die geïnverteerd worden
+bij  het  cachen. Dus  bij alle  lees- en  schrijfopdrachten
+waarbij het cache-geheugen gebruikt wordt.
 
+LF geeft aan welke LED's worden gebruikt bij het flashen. LA
+doet  hetzelfde,  maar  dan  bij  een zogenaamde  all-flash.
+Flashen  is het  laten wisselen van de disk. Wat het precies
+inhoudt heb  ik wel  al gehoord,  maar toen  heb ik het niet
+direct  opgeschreven/onthouden. Ik zal wel zorgen dat het op
+een volgende Special/Magazine staat.
 
-                       L E D S   S P E C I F I C E R E N
+## P R O T E C T E D   S E C T O R S
 
-          Bij de opties die hieronder vermeld staan kun je de volgende
-          letters gebruiken:
+Achter  F kun je gewoon de eerste normale sector opgeven, en
+dan geldt  dat voor  alle drives. Het is echter ook mogelijk
+om drives te zetten achter F. Dan geldt de sector alleen bij
+die bepaalde drives. Uiteraard kun je dus ook meerdere keren
+F gebruiken.
 
-          C: CAPS
-          K: KANA; dit is alleen bij Japanse computers van toepassing
-          P: PAUSE: alleen bij MSX turbo R
-          T: turbo: idem
+Bijv. LUNA FABC29 als de protected sectors van drives A: t/m
+C: van 0 tot en met 28 lopen.
 
-          Deze staan  voor de  bijbehorende LED's, en als de handeling
-          verricht  wordt, worden de LED's aangemaakt als ze aanstaan,
-          en uitgemaakt als ze uitstaan. Gewoon ge�nverteerd dus.
+## P E R   D R I V E   U I T
 
-          Met  LC kun je de LED's specificeren die ge�nverteerd worden
-          bij  het  cachen. Dus  bij alle  lees- en  schrijfopdrachten
-          waarbij het cache-geheugen gebruikt wordt.
+Met  A kun  je aangeven welke drives geen automatische flash
+hebben. Het  doel hiervan  is -  je raadt  het al  - me niet
+compleet onduidelijk. De drives komen gewoon achter de A.
 
-          LF geeft aan welke LED's worden gebruikt bij het flashen. LA
-          doet  hetzelfde,  maar  dan  bij  een zogenaamde  all-flash.
-          Flashen  is het  laten wisselen van de disk. Wat het precies
-          inhoudt heb  ik wel  al gehoord,  maar toen  heb ik het niet
-          direct  opgeschreven/onthouden. Ik zal wel zorgen dat het op
-          een volgende Special/Magazine staat.
+D is om bij bepaalde drives het cachen uit te zetten. Bij de
+HG  SCSI  interface  zou  de  cache  wel  eens  alleen  maar
+vertragend kunnen  werken, en  dan is  deze optie natuurlijk
+wel handig. (Luna blijft echter handig, want je moet toch af
+en toe met gewone disks werken.)
 
+Bijv.  LUNA dACD om drive A:, C: en D: niet te cachen. (Voor
+de duidelijkheid gebruik ik hier een kleine D.)
 
-                       P R O T E C T E D   S E C T O R S
+## R 8 0 0 - D R I V E
 
-          Achter  F kun je gewoon de eerste normale sector opgeven, en
-          dan geldt  dat voor  alle drives. Het is echter ook mogelijk
-          om drives te zetten achter F. Dan geldt de sector alleen bij
-          die bepaalde drives. Uiteraard kun je dus ook meerdere keren
-          F gebruiken.
+Met de  optie R  en W kun je aangeven of de R800 moet worden
+aangezet  bij respectievelijk  het lezen (Read) en schrijven
+(Write).
 
-          Bijv. LUNA FABC29 als de protected sectors van drives A: t/m
-          C: van 0 tot en met 28 lopen.
+Als je  een turbo  R hebt, kun je het beste al je drives met
+de R800 aan laten lezen. Schrijven gaat soms fout bij gewone
+drives, maar harddisk en RAMdisk kunnen het zonder problemen
+aan.
 
+Bijv.  LUNA rABCDEFH  wABCDH om, zoals in mijn geval, alleen
+drive E: en F: niet met R800 aan beschreven te laten worden.
 
-                           P E R   D R I V E   U I T
+## O P T I E S
 
-          Met  A kun  je aangeven welke drives geen automatische flash
-          hebben. Het  doel hiervan  is -  je raadt  het al  - me niet
-          compleet onduidelijk. De drives komen gewoon achter de A.
+/U : Upper RAM mode aan. Nu zet LUNA zich zoveel mogelijk in
+een  andere mapper  dan de  primaire (da's de interne bij de
+turbo  R,  en  bij  andere computers  de eerste),  en in  de
+hoogste mappersegmenten.
 
-          D is om bij bepaalde drives het cachen uit te zetten. Bij de
-          HG  SCSI  interface  zou  de  cache  wel  eens  alleen  maar
-          vertragend kunnen  werken, en  dan is  deze optie natuurlijk
-          wel handig. (Luna blijft echter handig, want je moet toch af
-          en toe met gewone disks werken.)
+/P : Stored PCM  aan. Op  een of  andere manier  is het  dan
+mogelijk   dat  de  computer  een  sample  afspeelt  na  een
+diskwissel.
 
-          Bijv.  LUNA dACD om drive A:, C: en D: niet te cachen. (Voor
-          de duidelijkheid gebruik ik hier een kleine D.)
+/S : Seek speed  up uit.  Met de  optie /S  kun je iets weer
+normaal  zetten dat LUNA aanpast aan de diskdrive aansturing
+bij de  turbo R  zodat het  sneller gaat. Dit gaat soms fout
+bij  twee  diskdrives,  en  dan  moet  je  dus  de  optie /S
+gebruiken.
 
+/F : FAT  protect off.  Met deze optie kun je het beschermen
+van de FAT tegengaan. Zie ook de uitleg bij F.
 
-                              R 8 0 0 - D R I V E
+/D : Auto flash off. Tja...
 
-          Met de  optie R  en W kun je aangeven of de R800 moet worden
-          aangezet  bij respectievelijk  het lezen (Read) en schrijven
-          (Write).
+/M : Message   off.  Zo  krijg  je  geen  overzicht  van  de
+instellingen. Met  redirection naar  NUL krijg  je overigens
+helemaal niks op het scherm. Dus met NULU >NUL.
 
-          Als je  een turbo  R hebt, kun je het beste al je drives met
-          de R800 aan laten lezen. Schrijven gaat soms fout bij gewone
-          drives, maar harddisk en RAMdisk kunnen het zonder problemen
-          aan.
+/C : De  opties die nu achter LUNA staan, worden in LUNA.COM
+bewaard. Als  LUNA.COM gePOPCOMd is, wordt dit weer ongedaan
+gemaakt door het saven zelf. Hierna moet je dus even opnieuw
+POPCOMmen.
 
-          Bijv.  LUNA rABCDEFH  wABCDH om, zoals in mijn geval, alleen
-          drive E: en F: niet met R800 aan beschreven te laten worden.
+/J : Laat  de bewaarde parameters op het scherm zien. Handig
+wanneer je  maar één ding wilt aanpassen. Want bij /C worden
+de oude paramters ongedaan gemaakt.
 
+/R : Haal Luna uit het geheugen.
 
-                                  O P T I E S
+/H of /? : Geeft  een beknopt  overzicht van alle opties van
+Luna.
 
-          /U : Upper RAM mode aan. Nu zet LUNA zich zoveel mogelijk in
-          een  andere mapper  dan de  primaire (da's de interne bij de
-          turbo  R,  en  bij  andere computers  de eerste),  en in  de
-          hoogste mappersegmenten.
+## L U N A   E N   M A P
 
-          /P : Stored PCM  aan. Op  een of  andere manier  is het  dan
-          mogelijk   dat  de  computer  een  sample  afspeelt  na  een
-          diskwissel.
+Helaas  pindakaas. Als  je Luna  in het geheugen hebt, en je
+runt  MAP,  dan blijft  de computer  hangen bij  de volgende
+disk-access. Als  je MAP  dus toch  nog nodig  hebt, moet je
+eerst even LUNA verwijderen met LUNA /R.
 
-          /S : Seek speed  up uit.  Met de  optie /S  kun je iets weer
-          normaal  zetten dat LUNA aanpast aan de diskdrive aansturing
-          bij de  turbo R  zodat het  sneller gaat. Dit gaat soms fout
-          bij  twee  diskdrives,  en  dan  moet  je  dus  de  optie /S
-          gebruiken.
-
-          /F : FAT  protect off.  Met deze optie kun je het beschermen
-          van de FAT tegengaan. Zie ook de uitleg bij F.
-
-          /D : Auto flash off. Tja...
-
-          /M : Message   off.  Zo  krijg  je  geen  overzicht  van  de
-          instellingen. Met  redirection naar  NUL krijg  je overigens
-          helemaal niks op het scherm. Dus met NULU >NUL.
-
-          /C : De  opties die nu achter LUNA staan, worden in LUNA.COM
-          bewaard. Als  LUNA.COM gePOPCOMd is, wordt dit weer ongedaan
-          gemaakt door het saven zelf. Hierna moet je dus even opnieuw
-          POPCOMmen.
-
-          /J : Laat  de bewaarde parameters op het scherm zien. Handig
-          wanneer je  maar ��n ding wilt aanpassen. Want bij /C worden
-          de oude paramters ongedaan gemaakt.
-
-          /R : Haal Luna uit het geheugen.
-
-          /H of /? : Geeft  een beknopt  overzicht van alle opties van
-          Luna.
-
-
-                             L U N A   E N   M A P
-
-          Helaas  pindakaas. Als  je Luna  in het geheugen hebt, en je
-          runt  MAP,  dan blijft  de computer  hangen bij  de volgende
-          disk-access. Als  je MAP  dus toch  nog nodig  hebt, moet je
-          eerst even LUNA verwijderen met LUNA /R.
-
-                                                        Kasper Souren
+Kasper Souren

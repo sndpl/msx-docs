@@ -1,12 +1,10 @@
 # R E C U R S I E F   P R O G R A M M E R E N
 
-
 Dit is een onderwerp waar de gemiddelde MSX'er niet veel van
 zal weten, maar dat toch buitengewoon interessant is. Het is
 een programmeertechniek die al ontwikkeld is voordat het  in
 werkelijkheid gebruikt kon worden  (lees:  computers  genoeg
 geheugen hadden).
-
 
 ## D E   T E C H N I E K
 
@@ -65,7 +63,7 @@ achtergrond is gezakt sinds ik met C werk.
 
 int aantal_mog(int x)
 {
-if (x <= 2)   /* Dit is de luie regel (zie verder) */
+if (x <= 2)   /\* Dit is de luie regel (zie verder) \*/
 return x;
 else return aantal_mog(x-2) + aantal_mog(x-1);
 }
@@ -86,7 +84,6 @@ volgende routineaanroep. De 'return x' geeft een waarde  van
 x terug die we van tevoren al wisten (x <= 2). Ik kan het me
 heel  goed  voorstellen  als  dit  alles  maar  moeilijk  te
 bevatten is, maar het klopt toch allemaal echt.
-
 
 ## V O O R -   E N   N A D E L E N
 
@@ -121,7 +118,6 @@ system is  en  dan  praten  we  nog  niet  eens  over  eigen
 programma's. Dit artikel is daarom ook meer van informatieve
 dan van praktische aard voor MSX omdat ook C op MSX een ware
 ramp is (programmatechnisch gesproken dan).
-
 
 ## C O N C L U S I E
 

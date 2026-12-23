@@ -1,53 +1,56 @@
- Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...
+*Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...*
 
- Data Compressie 5 (?)
+# Data Compressie 5 (?)
 
- Jaa, sorry hoor, maar ik ben de tel kwijt geraakt. Niet dat
- er zoveel cursi waren, maar ik heb al een keer of 4 niks
- meer gedaan, of beloofd dat ik de listing zou gaan
- bespreken. Belofte maakt schuld, dus ....
+Jaa, sorry hoor, maar ik ben de tel kwijt geraakt. Niet dat
+er zoveel cursi waren, maar ik heb al een keer of 4 niks
+meer gedaan, of beloofd dat ik de listing zou gaan
+bespreken. Belofte maakt schuld, dus ....
 
- RUNLEN.GEN
+## RUNLEN.GEN
 
- AL MIJN COMMENTAAR KOMT NU IN GROTE LETTERS. ZO ZIE JE HET
- VERSCHIL TUSSEN COMMENTAAR EN LISTING MAKKELIJKER.
+AL MIJN COMMENTAAR KOMT NU IN GROTE LETTERS. ZO ZIE JE HET
+VERSCHIL TUSSEN COMMENTAAR EN LISTING MAKKELIJKER.
 
- WE STARTEN MET WAT COMMANDO'S VOOR DE ASSEMBLER (IN DIT
- GEVAL GEN80).
+WE STARTEN MET WAT COMMANDO'S VOOR DE ASSEMBLER (IN DIT
+GEVAL GEN80).
 
-* g 0,s 15
+\* g 0,s 15
 
- HIERNA VOLGEN ENIGE COMMENTAAR REGELTJES....
+HIERNA VOLGEN ENIGE COMMENTAAR REGELTJES....
 
-; Runlength v3.0 1995
-; (c) Jan-Willem van Helden
-; Thanks to:
-; - Ivo Wubbels & Falco Dam
-; - David Huffman
+; Runlength v3.0 1995\
+; (c) Jan-Willem van Helden\
+; Thanks to:\
+; - Ivo Wubbels & Falco Dam\
+; - David Huffman\
 ; - Lempel-Ziv Welch
 
 ; de JCP file ziet er zo uit:
 
-; - codebyte1 (1)
-; - codebyte2 (1)
-; - x-offset    (1)
-; - y-offset    (1)
-; - paletbit    (1) (als 0 geen palette)
-; als palette=0: volgende 32 bytes palette
+; - codebyte1 (1)\
+; - codebyte2 (1)\
+; - x-offset    (1)\
+; - y-offset    (1)\
+; - paletbit    (1) (als 0 geen palette)\
+; als palette=0: volgende 32 bytes palette\
 ; daarna komt data
 
- IK BEGIN MET EEN KLEINE SETUP, DIE NODIG IS VOOR MSX-DOS.
- HET IS ALTIJD HANDIG OM EEN MACRO TE EDITTEN VOOR DE BIOS
- CALLS.
+IK BEGIN MET EEN KLEINE SETUP, DIE NODIG IS VOOR MSX-DOS.
+HET IS ALTIJD HANDIG OM EEN MACRO TE EDITTEN VOOR DE BIOS
+CALLS.
 
+```
 bios:   macro   @bios1
         ld      iy,(#fcc0)
         ld      ix,@bios1
         call    #1c
         endm
+```
 
- EEN MACRO OM TEKSTEN AF TE DRUKKEN
+## EEN MACRO OM TEKSTEN AF TE DRUKKEN
 
+```
 printaf:        macro   @printaf1
         ld      de,@printaf1
         ld      c,#9
@@ -56,9 +59,11 @@ printaf:        macro   @printaf1
         ld      c,#9
         call    #f37d
         endm
+```
 
- OM DE RST20 TE SIMULEREN
+## OM DE RST20 TE SIMULEREN
 
+```
 rst20:  macro
         ld      a,h
         sub     d
@@ -66,9 +71,11 @@ rst20:  macro
         ld      a,l
         sub     e
         endm
+```
 
- NOG EEN MACRO DIE WE LATER NODIG HEBBEN
+## NOG EEN MACRO DIE WE LATER NODIG HEBBEN
 
+```
 searchtabel:    macro
         ld      ix,tabel
         ld      iy,tabel+2
@@ -78,9 +85,11 @@ searchtabel:    macro
         ld      h,(ix+1)
         ld      e,(iy+0) ;in DE de hogere
         ld      d,(iy+1)
+```
 
-        rst20
+rst20
 
+```
         jp      c,$+7 ;DE hoger ?? -> nieuwe laagste
 
         push    iy
@@ -100,9 +109,11 @@ searchtabel:    macro
         rr      l
         ld      a,l
         endm
+```
 
- EEN LAATSTE AANTAL EQU'S
+## EEN LAATSTE AANTAL EQU'S
 
+```
 bdos:   equ     #f37d
 datfil: equ     #8000
 regelv: equ     128
@@ -132,49 +143,56 @@ tabel:  equ     #d000
         ld      hl,verwerking
         call    cmpr
         call    z,fndslash
+```
 
-        printaf starttext
+printaf starttext
 
+```
+ld      de,free         ; DMA op einde van de file
+ld      c,#1a           ; zetten
+call    bdos
 
-        ld      de,free         ; DMA op einde van de file
-        ld      c,#1a           ; zetten
-        call    bdos
+ld      de,fcb          ; file openen
+ld      c,#0f
+call    bdos
+or      a
+jp      nz,endsequence  ; error
 
-        ld      de,fcb          ; file openen
-        ld      c,#0f
-        call    bdos
-        or      a
-        jp      nz,endsequence  ; error
+ld      hl,0
+ld      (blok),hl
+ld      (blok+2),hl
+ld      (#f3ea),hl
+inc     hl
+ld      (grote),hl
 
-        ld      hl,0
-        ld      (blok),hl
-        ld      (blok+2),hl
-        ld      (#f3ea),hl
-        inc     hl
-        ld      (grote),hl
+ld      a,(depacking)   ; kijken of we soms moeten
+and     a               ; uitpakken i.p.v. inpakken
+jp      nz,depacker
+```
 
-        ld      a,(depacking)   ; kijken of we soms moeten
-        and     a               ; uitpakken i.p.v. inpakken
-        jp      nz,depacker
+printaf starttext1      ; nee hoor, we gaan inpakken
 
-        printaf starttext1      ; nee hoor, we gaan inpakken
+```
+ld      hl,(filsiz)
+call    fulprt
+```
 
-        ld      hl,(filsiz)
-        call    fulprt
+printaf decstr
 
-        printaf decstr
+printaf savetext
 
-        printaf savetext
-
-        ld      c,#1            ; kijken of we 'm moeten
-        call    bdos            ; inpakken of der mee
-        cp      "s"             ; moeten stoppen
-        jp      z,loadpicture
-        cp      "S"
-        jp      nz,closefile
+```
+ld      c,#1            ; kijken of we 'm moeten
+call    bdos            ; inpakken of der mee
+cp      "s"             ; moeten stoppen
+jp      z,loadpicture
+cp      "S"
+jp      nz,closefile
+```
 
 ; nu wordt het plaatje daadwerkelijk ingeladen
 
+```
 loadpicture:
         ld      hl,(filsiz)
         ld      (fil_siz),hl
@@ -198,28 +216,33 @@ n_setscreen12:
         ld      de,fcb
         ld      c,#27
         call    bdos
+```
 
 ;kijken of het een .DAT/.GE5 file is
 
-        ld      a,(#8000)
-        cp      #fe
-        jp      nz,loadpicture_d        ;dat file
-        ld      hl,3
-        ld      de,fcb
-        ld      c,#27
-        call    bdos
-        jp      loadpicture_b           ;bin file
+```
+ld      a,(#8000)
+cp      #fe
+jp      nz,loadpicture_d        ;dat file
+ld      hl,3
+ld      de,fcb
+ld      c,#27
+call    bdos
+jp      loadpicture_b           ;bin file
+```
 
- EEN DAT-FILE BEGINT ALTIJD MET DE X-LENGTE (2-BYTES) EN DE
- Y-LENGTE. DEZE ZIJN GEGEVEN IN DOTS. OM ZE OM TE REKENEN
- NAAR REEELE BYTES, ZIE HET VOLGENDE
+EEN DAT-FILE BEGINT ALTIJD MET DE X-LENGTE (2-BYTES) EN DE
+Y-LENGTE. DEZE ZIJN GEGEVEN IN DOTS. OM ZE OM TE REKENEN
+NAAR REEELE BYTES, ZIE HET VOLGENDE\
 (IN DE VOLGENDE TEXT!).
- Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...
 
- Data Compressie 5 (?)
+Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...
 
-(VERVOLG)
+Data Compressie 5 (?)
 
+## (VERVOLG)
+
+```
 loadpicture_d:
         ld      hl,(#8000)
 ; in geval van screen 5:        delen door 2
@@ -317,11 +340,13 @@ loaddatfl:                      ; het daadwerkelijke laden
         pop     bc
         ret
 ; binaire files inladen
+```
 
- BINAIRE FILES ZIJN EEN STUK MAKKELIJKER. JE HOEFT ALLEEN
- MAAR TE LADEN TOT HET EINDADRES EN DAT NAAR HET VIDEORAM TE
- DUMPEN.
+BINAIRE FILES ZIJN EEN STUK MAKKELIJKER. JE HOEFT ALLEEN
+MAAR TE LADEN TOT HET EINDADRES EN DAT NAAR HET VIDEORAM TE
+DUMPEN.
 
+```
 loadpicture_b:
 ;voor screen 5 geldt: 127
 ;            6  127
@@ -397,82 +422,91 @@ loaddicture:
         call    setpal
 loadpicture1:
         call    close_file_real
+```
 
- BIJ HET INLADEN NET WERD PER BYTE DE ROUTINE PUTINTABLE
- AANGEROEPEN. DEZE ROUTINE MAAKT EEN TABEL AAN MET DE
- WAARDEN VAN HET AANTAL KEER VOORKOMEN VAN DE BYTE. ENKELE
- CURSI TERUG HEB IK UITGELEGD, DAT JE OM EEN GOEDE COMPRESSIE
- TE KRIJGEN DE MINST VOORKOMENDE BYTE ALS CODE-BYTE MOET
- GEBRUIKEN. IN DE VOLGENDE ROUTINE DOEN WE DAT. ALS
- UITBREIDING ZOEKEN WE OOK NOG EEN 2E CODE-BYTE. NU KUNNEN WE
- ZOWEL IN 1 ALS IN 2 BYTE(S) CRUNCHEN
-
+BIJ HET INLADEN NET WERD PER BYTE DE ROUTINE PUTINTABLE
+AANGEROEPEN. DEZE ROUTINE MAAKT EEN TABEL AAN MET DE
+WAARDEN VAN HET AANTAL KEER VOORKOMEN VAN DE BYTE. ENKELE
+CURSI TERUG HEB IK UITGELEGD, DAT JE OM EEN GOEDE COMPRESSIE
+TE KRIJGEN DE MINST VOORKOMENDE BYTE ALS CODE-BYTE MOET
+GEBRUIKEN. IN DE VOLGENDE ROUTINE DOEN WE DAT. ALS
+UITBREIDING ZOEKEN WE OOK NOG EEN 2E CODE-BYTE. NU KUNNEN WE
+ZOWEL IN 1 ALS IN 2 BYTE(S) CRUNCHEN
 
 ; nu wordt de minst voorkomende waarde gezocht
 
-        searchtabel
-        ld      (codebyte1),a
-        ld      (ix+0),#ff ; die positie effe vullen
-        ld      (ix+1),#ff ; (meest voorkomend maken)
+```
+searchtabel
+ld      (codebyte1),a
+ld      (ix+0),#ff ; die positie effe vullen
+ld      (ix+1),#ff ; (meest voorkomend maken)
+```
 
 ; nu wordt de een na minst voorkomende waarde gezocht
 
-        searchtabel
-        ld      (codebyte2),a
+```
+searchtabel
+ld      (codebyte2),a
+```
 
-; de codebyte is gevonden
+; de codebyte is gevonden\
 ; nu wordt alles klaargemaakt om het crunchen te beginnen
 
-        ld      hl,jwext        ;die coole .JCP
-        ld      de,ext
-        ld      bc,3
-        ldir
+```
+ld      hl,jwext        ;die coole .JCP
+ld      de,ext
+ld      bc,3
+ldir
 
-        xor     a
-        ld      (fcb),a         ; defaultdrive
+xor     a
+ld      (fcb),a         ; defaultdrive
 
-        ld      de,fcb          ; file aanmaken
-        ld      c,#16
-        call    bdos
+ld      de,fcb          ; file aanmaken
+ld      c,#16
+call    bdos
 
-        ld      hl,0
-        ld      (blok),hl
-        ld      (blok+2),hl
-        inc     hl
-        ld      (grote),hl
+ld      hl,0
+ld      (blok),hl
+ld      (blok+2),hl
+inc     hl
+ld      (grote),hl
+```
 
 ; create header
 
-        ld      a,(codebyte1)
-        ld      (dma),a
-        ld      a,(codebyte2)
-        ld      (dma+1),a
-        ld      a,(xofset)
-        ld      (dma+2),a
-        ld      a,(yofset)
-        ld      (dma+3),a
+```
+ld      a,(codebyte1)
+ld      (dma),a
+ld      a,(codebyte2)
+ld      (dma+1),a
+ld      a,(xofset)
+ld      (dma+2),a
+ld      a,(yofset)
+ld      (dma+3),a
 
-        ld      de,dma          ; header wegschrijven
-        ld      hl,4
-        call    crnstoreit
+ld      de,dma          ; header wegschrijven
+ld      hl,4
+call    crnstoreit
 
-        ld      a,(nopaletdat)  ; palet storen ?
-        ld      (dma1),a
-        ld      de,dma1
-        ld      hl,1
-        push    af
-        call    crnstoreit
-        pop     af
-        inc     a
-        jp      z,nostorepal    ; zo ja, dan zijn de
-                                ; volgende 32 bytes paletdata
-        ld      de,palet
-        ld      hl,32
-        call    crnstoreit
+ld      a,(nopaletdat)  ; palet storen ?
+ld      (dma1),a
+ld      de,dma1
+ld      hl,1
+push    af
+call    crnstoreit
+pop     af
+inc     a
+jp      z,nostorepal    ; zo ja, dan zijn de
+                        ; volgende 32 bytes paletdata
+ld      de,palet
+ld      hl,32
+call    crnstoreit
+```
 
- NU GEBRUIK IK WEER DIE SEMI PROGRAMMEER TAAL DIE OOK IN DE
- VORIGE CURSI GEBRUIKT WERD.
+NU GEBRUIK IK WEER DIE SEMI PROGRAMMEER TAAL DIE OOK IN DE
+VORIGE CURSI GEBRUIKT WERD.
 
+```
 nostorepal:
         ld      hl,0            ; A
         ld      (vrmpnt),hl
@@ -619,20 +653,22 @@ close_file_real:
         ld      de,fcb
         ld      c,#10
         jp      bdos
+```
 
- IN DIT PROGRAMMA ZIT OOK GELIJK DE UITPAKKER.
+IN DIT PROGRAMMA ZIT OOK GELIJK DE UITPAKKER.
 
- (LEES DIE IN TEKST(3))!
+## (LEES DIE IN TEKST(3))!
 
- Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...
+Jan-Willem bazelt weer over dingen die een simpele ziel als ik nooit zal begrijpen...
 
- Data Compressie 5 (?)
+Data Compressie 5 (?)
 
-(VERVOLG VERVOLG)
+## (VERVOLG VERVOLG)
 
-depacker:
-        printaf depacktext
+depacker:\
+printaf depacktext
 
+```
         ld      c,#1            ; kijken of we moeten uit-
         call    bdos            ; pakken of stoppen
         cp      "d"
@@ -728,10 +764,12 @@ enddepack:
         ld      c,#1            ; input ?
         call    bdos
         jp      closefile       ; einde programma
+```
 
- HET EIGENLIJKE PROGRAMMA IS NU GEDAAN. ALLEEN NOG ENKELE
- SUB-ROUTINES VOLGEN
+HET EIGENLIJKE PROGRAMMA IS NU GEDAAN. ALLEEN NOG ENKELE
+SUB-ROUTINES VOLGEN
 
+```
 putintable:                     ; tabel vullen
         push    de
         push    bc
@@ -792,9 +830,11 @@ nextpart:
         cp      (hl)
         call    z,depackon
         ret
+```
 
 ; waarden goed vullen
 
+```
 nopaleton:
         ld      a,-1
         ld      (nopaletdat),a
@@ -862,13 +902,15 @@ scr12:
         ld      a,-1
         ld      (screen12),a
         jp      scr8
+```
 
 ; ontzettend moeilijke en tegelijk zeer interessante routine !
 
-beep:
-        bios    #c0
-        ret
+beep:\
+bios    #c0\
+ret
 
+```
 cmpr:
         ld      a,e
         cp      (hl)
@@ -882,9 +924,11 @@ cmpr:
 endsequence:                    ; routine als er geen input
         printaf endtxt          ; is
         ret
+```
 
 ; de texten
 
+```
 endtxt:
         db      "Opts are: "
         db      "/n: MSX2/2+ screen number; /P: No palette"
@@ -905,9 +949,11 @@ runlentxt:
         db      "RUNLEN"
 nexttext:
         db      10,13,"$"
+```
 
 ; variabelen
 
+```
 verwerking:     ds      #100-#82
 screenlength:   dw      0
 screen_length:  dw      0
@@ -928,9 +974,11 @@ endfile:        db      0
 codebyte1:      db      0
 codebyte2:      db      0
 dma:
+```
 
 ; Stukjes om weg te schrijven
 
+```
         db      0 ; Codering
         db      0 ; Gelezen waarde
         dw      0 ; Countr waarde
@@ -1042,14 +1090,15 @@ blok:   dw      0,0
 free:
 einde:
         end
+```
 
- Zo, nu is dat hoofdstuk helemaal afgesloten. Volgende keer
- gaan we eens aan de slag met Huffman. Niet zo moeilijk,
- goede resultaten, maar erg traag voor de MSX.
+Zo, nu is dat hoofdstuk helemaal afgesloten. Volgende keer
+gaan we eens aan de slag met Huffman. Niet zo moeilijk,
+goede resultaten, maar erg traag voor de MSX.
 
- De bovenstaande listing staat op disk onder de naam
- "RUNLEN.GEN" en is public domain.
+De bovenstaande listing staat op disk onder de naam
+"RUNLEN.GEN" en is public domain.
 
- Zo, vaerdig !
+Zo, vaerdig !
 
-                        Jan-Willem van Helden
+Jan-Willem van Helden

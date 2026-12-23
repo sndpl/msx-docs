@@ -1,34 +1,31 @@
-# C U R S U S   M S X - D O S   2   V O O R  M A C H I N E T A A L P R O G R A M M E U R S 
-                                                      
+# C U R S U S   M S X - D O S   2   V O O R  M A C H I N E T A A L P R O G R A M M E U R S
 
-Op deze  Sunrise Special  start ik  een cursus  waarin ik de 
-vele  mogelijkheden van  MSX-DOS 2  zal beschrijven.  Ik zal 
-proberen door  middel van  voorbeelden de  nieuwe DOS-CALL's 
-duidelijk  te maken.  De cursus  zal uit  ongeveer zes delen 
-bestaan met op deze disk het eerste deel. In dit eerste deel 
-zal ik  de programma-omgeving beschrijven die MSX-DOS 2 voor 
+Op deze  Sunrise Special  start ik  een cursus  waarin ik de
+vele  mogelijkheden van  MSX-DOS 2  zal beschrijven.  Ik zal
+proberen door  middel van  voorbeelden de  nieuwe DOS-CALL's
+duidelijk  te maken.  De cursus  zal uit  ongeveer zes delen
+bestaan met op deze disk het eerste deel. In dit eerste deel
+zal ik  de programma-omgeving beschrijven die MSX-DOS 2 voor
 programma's biedt.
 
+## H E T   T P A - G E H E U G E N
 
-## H E T   T P A - G E H E U G E N 
-
-TPA staat voor Transient Program Area. Een Transient Program 
-(TP) is  een moeilijk  woord voor een normale COM-file. Deze 
-COM-files  worden door  COMMAND2 ingeladen op adres #0100 en 
-vervolgens geCALLed  met de  stackpointer (SP) aan het einde 
-van  het TPA.  Al het geheugen tot aan de stack mag gebruikt 
-worden door  het TP.  De inhoud van de Z80-registers is niet 
-gedefinieerd.  De eerste  256 bytes  van het  RAM hebben een 
-speciale betekenis.  Deze bytes  zal ik  dadelijk verklaren. 
-Interrupts  staan  aan  als  een  TP aangeroepen  wordt door 
-COMMAND2  en  moeten  in  het  algemeen  aan  blijven staan. 
-MSX-DOS   function-calls   zullen   meestal  de   interrupts 
+TPA staat voor Transient Program Area. Een Transient Program
+(TP) is  een moeilijk  woord voor een normale COM-file. Deze
+COM-files  worden door  COMMAND2 ingeladen op adres #0100 en
+vervolgens geCALLed  met de  stackpointer (SP) aan het einde
+van  het TPA.  Al het geheugen tot aan de stack mag gebruikt
+worden door  het TP.  De inhoud van de Z80-registers is niet
+gedefinieerd.  De eerste  256 bytes  van het  RAM hebben een
+speciale betekenis.  Deze bytes  zal ik  dadelijk verklaren.
+Interrupts  staan  aan  als  een  TP aangeroepen  wordt door
+COMMAND2  en  moeten  in  het  algemeen  aan  blijven staan.
+MSX-DOS   function-calls   zullen   meestal  de   interrupts
 aanzetten als ze uitstonden.
 
+## T E R U G K E E R   N A A R   M S X - D O S
 
-## T E R U G K E E R   N A A R   M S X - D O S 
-
-Een  TP kan  zichzelf be�indigen  door middel van een van de 
+Een  TP kan  zichzelf beëindigen  door middel van een van de
 onderstaande manieren:
 
 1 Terugkeren d.m.v. RET, met de originele SP.
@@ -36,24 +33,24 @@ onderstaande manieren:
 3 MSX-DOS "Program Terminate" function call.
 4 MSX-DOS 2 "Terminate with Error Code" function call.
 
-De  eerste  drie zijn  identiek met  CP/M en  MSX-DOS 1.  De 
-laatste  is  een  nieuwe  functie  van  MSX-DOS 2.  Met deze 
-functie  kan  een programma  een foutmelding  teruggeven aan 
-COMMAND2 die  deze zal afdrukken op het standaard device CON 
-(NvdR:  Hoeft niet  per se  CON te  zijn, kan ook PRN of NUL 
-zijn). Deze  functie zal  geen foutmelding  afdrukken als de 
-error  code gelijk is aan nul. Vele andere acties kunnen het 
-programma dwingen  af te  breken, waaronder onder andere het 
-drukken  van CTRL-C,  CTRL-STOP of  het kiezen  van de optie 
-Abort als  er een  diskerror optreedt. Een TP kan een "abort 
+De  eerste  drie zijn  identiek met  CP/M en  MSX-DOS 1.  De
+laatste  is  een  nieuwe  functie  van  MSX-DOS 2.  Met deze
+functie  kan  een programma  een foutmelding  teruggeven aan
+COMMAND2 die  deze zal afdrukken op het standaard device CON
+(NvdR:  Hoeft niet  per se  CON te  zijn, kan ook PRN of NUL
+zijn). Deze  functie zal  geen foutmelding  afdrukken als de
+error  code gelijk is aan nul. Vele andere acties kunnen het
+programma dwingen  af te  breken, waaronder onder andere het
+drukken  van CTRL-C,  CTRL-STOP of  het kiezen  van de optie
+Abort als  er een  diskerror optreedt. Een TP kan een "abort
 routine" definieren, die deze gevallen kan opvangen.
 
+## A D R E S   # 0 0 0 0   T O T   # 0 1 0 0
 
-## A D R E S   # 0 0 0 0   T O T   # 0 1 0 0 
-
-In de eerste 256 bytes van het geheugen worden door COMMAND2 
-enige  parameters gezet  voor het  TP. De  indeling van deze 
+In de eerste 256 bytes van het geheugen worden door COMMAND2
+enige  parameters gezet  voor het  TP. De  indeling van deze
 eerste bytes is als volgt.
+
 ```
       +0    +1    +2    +3    +4    +5    +6    +7
       +-----+-----+-----+-----+-----+-----+-----+-----+
@@ -98,78 +95,79 @@ eerste bytes is als volgt.
 #00F8 |                                               |
       +-----+-----+-----+-----+-----+-----+-----+-----+
 ```
-Op  adres #0000  staat de  jump, die gebruikt wordt voor het 
-be�indigen van  een programma.  Deze jump  kan ook  gebruikt 
-worden  om de BIOS jump vector te vinden. (Zie verderop). De 
-lage  byte  van  dit  adres  zal  altijd  #03  zijn voor  de 
+
+Op  adres #0000  staat de  jump, die gebruikt wordt voor het
+beëindigen van  een programma.  Deze jump  kan ook  gebruikt
+worden  om de BIOS jump vector te vinden. (Zie verderop). De
+lage  byte  van  dit  adres  zal  altijd  #03  zijn voor  de
 compatibiliteit met CP/M.
 
-De twee  gereserveerde bytes op adres #0003 en #0004 zijn de 
-IO-byte  en  de  Current  Drive/User  byte  in  CP/M. Hoewel 
-MSX-DOS  2 deze byte altijd up-to-date houdt, wordt het niet 
-aanbevolen om  in nieuwe programma's deze byte te gebruiken. 
-Deze  kunnen beter  de MSX-DOS  2 function call "Get current 
-drive" gebruiken.  Het IO-byte wordt niet ondersteund, omdat 
+De twee  gereserveerde bytes op adres #0003 en #0004 zijn de
+IO-byte  en  de  Current  Drive/User  byte  in  CP/M. Hoewel
+MSX-DOS  2 deze byte altijd up-to-date houdt, wordt het niet
+aanbevolen om  in nieuwe programma's deze byte te gebruiken.
+Deze  kunnen beter  de MSX-DOS  2 function call "Get current
+drive" gebruiken.  Het IO-byte wordt niet ondersteund, omdat
 MSX-DOS 2 device-IO anders geregeld heeft dan CP/M.
 
-Op  adres  #0005  staat  een  jump  naar  de  start  van  de 
-BDOS-verwerking van  MSX-DOS 2. Dit jumpadres bepaalt de top 
-van  het  TPA.  De  grootte  van  het  TPA hangt  af van  de 
-uitbreidingen  die u  gebruikt, maar  is standaard 53 kB. De 
-lage  byte  van  dit  adres  zal  altijd  #06  zijn voor  de 
-compatibiliteit  met  CP/M. De  zes bytes  direct hierachter 
+Op  adres  #0005  staat  een  jump  naar  de  start  van  de
+BDOS-verwerking van  MSX-DOS 2. Dit jumpadres bepaalt de top
+van  het  TPA.  De  grootte  van  het  TPA hangt  af van  de
+uitbreidingen  die u  gebruikt, maar  is standaard 53 kB. De
+lage  byte  van  dit  adres  zal  altijd  #06  zijn voor  de
+compatibiliteit  met  CP/M. De  zes bytes  direct hierachter
 bevatten het CP/M-versienummer en een serienummer.
 
-Er zijn  vier bytes  gereserveerd voor  de gebruiker  op elk 
-Z80-restart  adres. De bytes tussen de restart adressen zijn 
+Er zijn  vier bytes  gereserveerd voor  de gebruiker  op elk
+Z80-restart  adres. De bytes tussen de restart adressen zijn
 entry's voor enkele MSX slot switching routines.
 
-Het  hele gebied  van #0038 tot #005C wordt gebruikt voor de 
+Het  hele gebied  van #0038 tot #005C wordt gebruikt voor de
 interruptafhandeling in slot switching code.
 
-De twee  FCB's op  adres #005C  en #006C zijn de eerste twee 
-parameters achter de commandonaam, gezien als filenamen. Als 
-beide  FCB's gebruikt  worden moet de tweede naar een andere 
-locatie gekopieerd worden, want als de eerste geopend wordt, 
+De twee  FCB's op  adres #005C  en #006C zijn de eerste twee
+parameters achter de commandonaam, gezien als filenamen. Als
+beide  FCB's gebruikt  worden moet de tweede naar een andere
+locatie gekopieerd worden, want als de eerste geopend wordt,
 zal die de tweede overschrijven.
 
-De  gehele commandoline,  zonder commandonaam, wordt bewaard 
-in het  standaard DMA  gebied (vanaf  #0080) met  als eerste 
-byte  een lengtebyte  en als  laatste byte een nul. (Noch de 
-lengtebyte noch  de nul  worden meegeteld  in de lengte). De 
-commandoline  zal geheel  uit hoofdletters  bestaan als  het 
-environment item  "UPPER" op  "ON" gezet is. De commandoline 
+De  gehele commandoline,  zonder commandonaam, wordt bewaard
+in het  standaard DMA  gebied (vanaf  #0080) met  als eerste
+byte  een lengtebyte  en als  laatste byte een nul. (Noch de
+lengtebyte noch  de nul  worden meegeteld  in de lengte). De
+commandoline  zal geheel  uit hoofdletters  bestaan als  het
+environment item  "UPPER" op  "ON" gezet is. De commandoline
 zal niet ontdaan worden van inleidende spaties.
 
-Nieuwe  programma's  kunnen  de oude  FCB's beter  niet meer 
-gebruiken.  Er zijn  in MSX-DOS 2 andere, simpelere functies 
-beschikbaar.  Deze  functies  maken  het  ook  mogelijk  met 
+Nieuwe  programma's  kunnen  de oude  FCB's beter  niet meer
+gebruiken.  Er zijn  in MSX-DOS 2 andere, simpelere functies
+beschikbaar.  Deze  functies  maken  het  ook  mogelijk  met
 subdirectory's te werken.
 
-Er  is  nog  een  manier  om de  commandoline uit  te lezen. 
-COMMAND2  zet  namelijk  een environment  item, "PARAMETERS" 
-genaamd,  op  die  de commandoline  bevat in  zijn originele 
-staat.  Het tweede environment item dat COMMAND2 op zet heet 
-"PROGRAM". Dit bevat het Drive\Path\Filenaam string dat gold 
+Er  is  nog  een  manier  om de  commandoline uit  te lezen.
+COMMAND2  zet  namelijk  een environment  item, "PARAMETERS"
+genaamd,  op  die  de commandoline  bevat in  zijn originele
+staat.  Het tweede environment item dat COMMAND2 op zet heet
+"PROGRAM". Dit bevat het Drive\Path\Filenaam string dat gold
 voor het geladen programma.
 
+## D E   B I O S   J U M P   T A B L E
 
-## D E   B I O S   J U M P   T A B L E 
-
-De jump  op adres  #0000 zal springen naar een adres dat ook 
-een  jump bevat.  Deze jump  is de  tweede entry in een jump 
-table  van  zeventien entry's.  Dit komt  exact overeen  met 
+De jump  op adres  #0000 zal springen naar een adres dat ook
+een  jump bevat.  Deze jump  is de  tweede entry in een jump
+table  van  zeventien entry's.  Dit komt  exact overeen  met
 CP/M.
 
-De eerste  acht entry's  zijn voor reboot en karakter-IO. De 
-andere  negen  doen  niets  en  geven,  waar  mogelijk,  een 
+De eerste  acht entry's  zijn voor reboot en karakter-IO. De
+andere  negen  doen  niets  en  geven,  waar  mogelijk,  een
 errorcode terug.
 
-MSX-DOS  2 zal  bij een  CALL overschakelen naar een interne 
-stack,  zodat  de userstack  niet groter  hoeft te  zijn dan 
+MSX-DOS  2 zal  bij een  CALL overschakelen naar een interne
+stack,  zodat  de userstack  niet groter  hoeft te  zijn dan
 ongeveer acht bytes.
 
 Overzicht BIOS jumptable:
+
 ```
 #xx00  Warm boot
 #xx03  Idem
@@ -190,41 +188,41 @@ Overzicht BIOS jumptable:
 #xx30  Geen functie
 ```
 
-## G E H E U G E N G E B R U I K 
+## G E H E U G E N G E B R U I K
 
-Een  TP mag  zoveel slotswitching  doen als het wil, als het 
-maar rekening  houdt met  de interrupts e.d. als het TP page 
-nul  of drie  wegschakelt. TP's  moeten erg voorzichtig zijn 
-met  het   veranderen  van   page  0  en  TP's  mogen  nooit 
-veranderingen  aanbrengen in page 3. Page 0, 1 en 2 mogen in 
-elk  slot  zitten  als  het  TP  MSX-DOS  2  aanroept.  Deze 
-instellingen zullen  bewaard blijven.  Een parameter kan via 
-elk  slot aan  MSX-DOS 2  worden doorgegeven. Dit geldt niet 
-voor de  environmentstrings en  de diskbuffers.  Deze moeten 
-zich in de main mapper bevinden. Het is mogelijk om gegevens 
-in andere segmenten dan de originele TPA segmenten te laden. 
-Als  het TP de memory mapper wil schakelen moet het daarvoor 
-gebruik maken  van de  mappersupportroutines in page 3. Deze 
-routines  zal ik de volgende keer beschrijven. Een TP dat de 
-mapper schakelt  moet er  zelf voor  zorgen dat de originele 
-TPA  segmenten weer  ingeschakelt worden,  als het programma 
+Een  TP mag  zoveel slotswitching  doen als het wil, als het
+maar rekening  houdt met  de interrupts e.d. als het TP page
+nul  of drie  wegschakelt. TP's  moeten erg voorzichtig zijn
+met  het   veranderen  van   page  0  en  TP's  mogen  nooit
+veranderingen  aanbrengen in page 3. Page 0, 1 en 2 mogen in
+elk  slot  zitten  als  het  TP  MSX-DOS  2  aanroept.  Deze
+instellingen zullen  bewaard blijven.  Een parameter kan via
+elk  slot aan  MSX-DOS 2  worden doorgegeven. Dit geldt niet
+voor de  environmentstrings en  de diskbuffers.  Deze moeten
+zich in de main mapper bevinden. Het is mogelijk om gegevens
+in andere segmenten dan de originele TPA segmenten te laden.
+Als  het TP de memory mapper wil schakelen moet het daarvoor
+gebruik maken  van de  mappersupportroutines in page 3. Deze
+routines  zal ik de volgende keer beschrijven. Een TP dat de
+mapper schakelt  moet er  zelf voor  zorgen dat de originele
+TPA  segmenten weer  ingeschakelt worden,  als het programma
 eindigt.
 
+## F I L E   H A N D L E S
 
-## F I L E   H A N D L E S 
-
-File handles zijn de nieuwe verbeterde methoden om files aan 
-te  spreken en  te manipuleren.  Een file handle is een byte 
-die  betrekking  heeft op  een geopende  file. Er  wordt een 
-nieuwe file  handle aangemaakt bij de aanroep van de MSX-DOS 
-2  functie "Open  file handle" (#43) of "Create file handle" 
-(#44). De  file handle  kan gebruikt  worden om  data van de 
-file  te lezen  of data  naar de file te schrijven. Een file 
-handle blijft  bestaan totdat  een van de volgende MSX-DOS 2 
-functies  wordt  gebruikt:  "Close  file  handle"  (#45)  of 
-"delete  file handle" (#46). MSX-DOS 2 opent als het opstart 
-al enige  file handles  voor de  standaard IO-kanalen.  Deze 
+File handles zijn de nieuwe verbeterde methoden om files aan
+te  spreken en  te manipuleren.  Een file handle is een byte
+die  betrekking  heeft op  een geopende  file. Er  wordt een
+nieuwe file  handle aangemaakt bij de aanroep van de MSX-DOS
+2  functie "Open  file handle" (#43) of "Create file handle"
+(#44). De  file handle  kan gebruikt  worden om  data van de
+file  te lezen  of data  naar de file te schrijven. Een file
+handle blijft  bestaan totdat  een van de volgende MSX-DOS 2
+functies  wordt  gebruikt:  "Close  file  handle"  (#45)  of
+"delete  file handle" (#46). MSX-DOS 2 opent als het opstart
+al enige  file handles  voor de  standaard IO-kanalen.  Deze
 default file handles zijn:
+
 ```
 #00  Standaard input (CON)
 #01  Standaard output (CON)
@@ -232,22 +230,23 @@ default file handles zijn:
 #03  Standaard auxiliary in/output (AUX)
 #04  Standaard printer output (PRN)
 ```
-Een  TP mag deze file handles sluiten, verwijderen of op een 
-andere manier  beschadigen, omdat COMMAND2 deze file handles 
-automatisch  zal herstellen. Ook als een TP zich niet netjes 
-gedraagt  en  niet  alle  file handles  sluit, zal  dit geen 
-probleem opleveren,  omdat COMMAND2 dit zal doen. (Netjes is 
-anders).
 
+Een  TP mag deze file handles sluiten, verwijderen of op een
+andere manier  beschadigen, omdat COMMAND2 deze file handles
+automatisch  zal herstellen. Ook als een TP zich niet netjes
+gedraagt  en  niet  alle  file handles  sluit, zal  dit geen
+probleem opleveren,  omdat COMMAND2 dit zal doen. (Netjes is
+anders).
 
 ## F I L E   I N F O   B L O C K S   ( F I B  )
 
-Alle  nieuwe MSX-DOS  2 functies die op files werken, kunnen 
-aangeroepen worden  met een simpele pointer naar een string. 
-Deze  string bevat  dan de  benodigde parameters  afgesloten 
-door een nul. Dit soort strings noemt men ASCIIZ-strings. In 
-plaats van  een ASCIIZ-string  mag men ook een FIB doorgeven 
+Alle  nieuwe MSX-DOS  2 functies die op files werken, kunnen
+aangeroepen worden  met een simpele pointer naar een string.
+Deze  string bevat  dan de  benodigde parameters  afgesloten
+door een nul. Dit soort strings noemt men ASCIIZ-strings. In
+plaats van  een ASCIIZ-string  mag men ook een FIB doorgeven
 aan MSX-DOS 2. FIB's zien er als volgt uit:
+
 ```
      0 - Altijd #FF
  1..13 - Filename als ASCIIZ-string
@@ -259,11 +258,13 @@ aan MSX-DOS 2. FIB's zien er als volgt uit:
     25 - Logische drive (A: = 1)
 26..63 - Interne informatie
 ```
-De  #FF aan het begin van een FIB is als herkenning voor het 
-systeem  dat  het  om  een FIB  gaat en  niet om  een platte 
-ASCIIZ-string. De interne informatie vanaf byte 26 mag nooit 
-verandert worden.  De byte  van de file atributen ziet er zo 
+
+De  #FF aan het begin van een FIB is als herkenning voor het
+systeem  dat  het  om  een FIB  gaat en  niet om  een platte
+ASCIIZ-string. De interne informatie vanaf byte 26 mag nooit
+verandert worden.  De byte  van de file atributen ziet er zo
 uit:
+
 ```
 Bit 0  Read only
 Bit 1  Hidden
@@ -274,6 +275,7 @@ Bit 5  Archive
 Bit 6  Gereserveerd
 Bit 7  Device
 ```
+
 De tijd en datum moet men zo coderen:
 Tijd:  Bits 15..11  Uren (0..23)
        Bits 10...5  Minuten (0..59)
@@ -282,15 +284,15 @@ Datum: Bits 15...9  Jaar (0..99, 1980 tot 2080)
        Bits  8...5  Maand (1..12)
        Bits  4...0  Dag (0..31)
 
-De filegrootte  wordt opgeslagen als een 32-bit getal met de 
-lowbyte eerst. Deze byte is nul voor directory's. Deze FIB's 
-worden  door de functie calls "Find first entry", "Find next 
+De filegrootte  wordt opgeslagen als een 32-bit getal met de
+lowbyte eerst. Deze byte is nul voor directory's. Deze FIB's
+worden  door de functie calls "Find first entry", "Find next
 entry" en "Find new entry" ingevuld.
 
-
-# F I L E   C O N T R O L   B L O C K S   ( F C B  )
+## F I L E   C O N T R O L   B L O C K S   ( F C B  )
 
 Een FCB is 32 bytes lang en bevat de volgende informatie:
+
 ```
      #00  Drive nummer (A:=1, Default=0)
 #01..#08  Filename
@@ -304,19 +306,20 @@ Een FCB is 32 bytes lang en bevat de volgende informatie:
      #20  Current record
 #21..#24  Random recordnummer
 ```
-Het  wordt  niet aanbevolen  om deze  verouderde manier  van 
-fileacces nog te gebruiken. Men kan onder MSX-DOS 2 beter de 
-file  handles   gebruiken.  Deze   laatste  kunnen  ook  met 
+
+Het  wordt  niet aanbevolen  om deze  verouderde manier  van
+fileacces nog te gebruiken. Men kan onder MSX-DOS 2 beter de
+file  handles   gebruiken.  Deze   laatste  kunnen  ook  met
 directory's werken en dat kunnen FCB's niet.
 
+## F O U T M E L D I N G E N
 
-## F O U T M E L D I N G E N 
-
-MSX-DOS  2  kan vele  foutmeldingen teruggeven.  Deze hebben 
-alle een nummer tussen #FF en #00. De complete lijst (?) van 
+MSX-DOS  2  kan vele  foutmeldingen teruggeven.  Deze hebben
+alle een nummer tussen #FF en #00. De complete lijst (?) van
 foutmeldingen volgt nu:
 
 Nummer Melding
+
 ```
 #FF    Incompatible disk.
 #FE    Write error
@@ -416,13 +419,13 @@ Nummer Melding
 #00
 ```
 
-De  hierboven  met  "niet  gebruikt" aangegeven  codes geven 
+De  hierboven  met  "niet  gebruikt" aangegeven  codes geven
 meestal een system of user error xx.
 
-Zo dat  was het  voor deze keer. Allemaal een beetje saai en 
-droog. De volgende keer zal ik de mapper support routines en 
-een  gedeelte van de function-calls bespreken. Ik zal er dan 
-enige voorbeelden  bij doen  zodat u  niet helemaal in slaap 
+Zo dat  was het  voor deze keer. Allemaal een beetje saai en
+droog. De volgende keer zal ik de mapper support routines en
+een  gedeelte van de function-calls bespreken. Ik zal er dan
+enige voorbeelden  bij doen  zodat u  niet helemaal in slaap
 valt.
 
 Daniel Wiermans

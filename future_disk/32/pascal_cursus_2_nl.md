@@ -61,7 +61,7 @@
  zelf types ontwikkelen (dagen van de week bijvoorbeeld), maar
  daar kom ik later op terug. Voor ik het vergeet, de laatste 2
  types zouden wel eens niet kunnen werken, daar ze niet vanaf
- de eerste PASCAL versies ge◊mplementeerd waren. Vanaf versie
+ de eerste PASCAL versies geïmplementeerd waren. Vanaf versie
  3 of hoger zouden ze echter aanwezig moeten zijn.
 
  Dan komen we nu bij de toewijzingen. Deze zijn zeer
@@ -84,7 +84,7 @@
  worden in een real. Genoemde toewijzing zal resulteren in
  een compiler fout of een run time error.
 
- Naast de gebruikelijke operators (+, -, *, (), AND, OR, XOR,
+ Naast de gebruikelijke operators (+, -, \*, (), AND, OR, XOR,
  NOT) zijn er ook nog functies zoals CHR, ORD, ROUND, TRUNC,
  ABS, ARCTAN, COS, EXP, FRAC, INT, LN, SIN, SQR, SQRT, etc. De
  meeste namen duiden op soortgelijke functies uit BASIC, voor
@@ -115,7 +115,7 @@
  sturen, dan beloof ik die persoon dat zijn oplossing volgende
  keer geplaatst wordt. En om het nog aantrekkelijker te maken
  vermelden we de naam van de persoon die de oplossing heeft
- ingestuurd (HÇ Koen, wedje dat nu niemand meer iets instuurt.
+ ingestuurd (Hé Koen, wedje dat nu niemand meer iets instuurt.
  Kun je tenminste niet weer kankeren dat je niet alles op de
  disk kunt plaatsen wegens plaatsgebrek).
 

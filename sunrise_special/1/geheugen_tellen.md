@@ -1,6 +1,5 @@
 # G E H E U G E N   T E L L E N
 
-
 Niet  elke  MSX  computer  heeft  dezelfde  hoeveelheid  RAM
 geheugen.  Vandaar dat  het soms handig is om even te kijken
 hoeveel geheugen er aanwezig is, zodat het lopende programma
@@ -14,7 +13,6 @@ ingeladen.  Is  het  meer,  dan  worden  er zoveel  mogelijk
 MoonBlaster muziekjes  in het geheugen gezet. Met 128 kB zal
 er meestal al niet meer hoeven worden bijgeladen.
 
-
 ## A D D E R T J E
 
 Er zit echter een addertje onder het gras. Veel programmeurs
@@ -25,7 +23,6 @@ vaak  meegemaakt  dat  zo'n  routine  veel te  veel geheugen
 opgeeft.  Sommige demo's  zeggen dat  ik 2048 kB heb! Dat is
 natuurlijk leuk, maar ik heb maar 256 kB dus heb ik er niets
 aan als zo'n demo dat zegt.
-
 
 ## M E M O R Y M A P P E R
 
@@ -58,7 +55,6 @@ Als  u dus  zonder eerst met het geheugen geknoeid te hebben
 mijn routine gebruikt, zal altijd de grootte van de grootste
 mapper worden bepaald.
 
-
 ## S L O T E N
 
 De  plaats  van  het  RAM  in  de computer  is niet  op alle
@@ -84,11 +80,13 @@ De  telroutine  werkt  vanuit  page  2,  dus  daar  moet  de
 memorymapper   worden   geschakeld.   Normaal   staat   daar
 natuurlijk al  RAM, maar  als dat  niet zo is kan er op deze
 manier RAM worden geschakeld:
+
 ```
         LD A,(&HF343)           ; A=ID byte RAM page 2
         LD H,&H80               ; page 2
         CALL &H0024             ; ENASLT
 ```
+
 Voor  de routine  ENASLT moet de slot-ID byte in A staan, en
 moet in HL een adres staan in de gewenste page. (Het is niet
 nodig om  LD HL,&H8000 te doen, want alleen de bovenste twee
@@ -97,7 +95,6 @@ H,&H80 en LD H,&HBF zijn dus geschikt.) U kan dit natuurlijk
 ook zelf doen door met I/O poort &HA8 en adres &HFFFF aan de
 gang te gaan, maar dat is veel ingewikkelder. Ik zal er hier
 dan ook niet over uitweiden hoe dat in zijn werk gaat.
-
 
 ## S E G M E N T E N
 
@@ -143,7 +140,6 @@ een  andere waarde  naar schrijft  moet je wel zorgen dat in
 dat  segment  ook  het  systeem  RAM  staat,  anders  zal de
 computer zeker hangen.
 
-
 ## T E L L E N
 
 Het bepalen  van de  grootte van de memorymapper is dus heel
@@ -165,7 +161,6 @@ kunnen we voorkomen door:
   adres staan op te slaan in een buffer
 - Aan het  eind van de routine de waardes uit de buffer weer
   terug te zetten
-
 
 ## D E   S O U R C E
 
@@ -290,7 +285,6 @@ Special #1. Deze file wordt geladen door "MEMCOUNT.BAS", dat
 u in  het softwaremenu  kunt vinden. Dit programma laat zien
 hoe u de routine vanuit BASIC kunt gebruiken.
 
-
 ## L E T   O P
 
 U  kunt  deze  routine normaal  gesproken altijd  gebruiken,
@@ -300,13 +294,15 @@ aangetast.  Het zou  dus kunnen  dat u  een muziekje over de
 interrupt laat  lopen en  dat dit programma in de driver zit
 te   POKEn  en   dan gaat   het mis. De oplossing is simpel:
 gewoon de interrupts uitzetten. Dus:
+
 ```
 DI
 CALL MEMCNT
 EI
 ```
+
 Misschien  de  volgende  keer  een  uitbreiding  waardoor de
-routine meer  dan ��n  memorymapper aankan.  Voor deze  keer
+routine meer  dan één  memorymapper aankan.  Voor deze  keer
 laat ik het hierbij.
 
 Stefan Boer

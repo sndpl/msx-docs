@@ -1,12 +1,10 @@
-#P O I N T E R S
-
+# P O I N T E R S
 
 Ik wil in dit stukje wat uitleg geven over pointers; wat kun
 je er  zoal mee doen, hoe ga je er mee om. Ik ga in principe
 uit  van een  de taal  Pascal, maar  dit verhaal  is met wat
 fantasie  om  te  zetten  naar  bijvoorbeeld  machinetaal of
 BASIC.
-
 
 ## W A T   I S   E E N   P O I N T E R
 
@@ -15,7 +13,6 @@ inhoud van een variabele. De variabele waar een pointer naar
 wijst is  meestal alleen  via deze  pointer toegankelijk. Om
 het  allemaal moeilijk te maken kun je ook nog pointers naar
 pointers (naar pointers naar pointers enz.) hebben.
-
 
 ## W A A R O M   P O I N T E R S   G E B R U I K E N
 
@@ -44,13 +41,12 @@ netwerk van pointers waarmee je werkt soms enorm complex kan
 worden,  maar  aan  de  andere  kant  zijn er  ook erg  veel
 voordelen.
 
-
 ## D E   S P E L R E G E L S
 
 * TYPE-DEFINITIE
 Een pointer-type wordt in pascal als volgt gedefinieerd:
 
-<pointertype> = ^<data-element>
+\<pointertype> = ^\<data-element>
 
 Voorbeeld:
 type arint  = array[1..100] of integer;
@@ -62,7 +58,6 @@ end;
 PTRint = ^integer;
 PTRari = ^arint;
 p_rek  = ^rek;
-
 
 * POINTER-VARIABELE
 We kunnen nu pointer-variabelen declareren aan de hand van
@@ -80,6 +75,7 @@ precies het gehele geheugen- bereik van 64 kB.
 * POINTER-OPERATIES
 Er zijn drie manieren om aan een pointer-variabele een
 waarde te geven:
+
 - Met de standaard-procedure NEW.
 Aanroep: NEW(p), waarbij p de betreffende
 pointer-variabele is.
@@ -94,7 +90,7 @@ Na  de  NEW-instructie  kun  je de  pointervariabele een
 waarde  geven. Dit  gaat bijna  zoals bij  iedere andere
 variabele;  via de  pointer geef je de pointer variabele
 nu een waarde.
-scrijfwijze: <pointervariabele>^ := <waarde>
+scrijfwijze: \<pointervariabele>^ := \<waarde>
 
 Voorbeeld:
 NEW(p1);     { maak ruimte voor p1^ }
@@ -109,13 +105,15 @@ zijn  nu  dus verschillende  aanduidingen voor  dezelfde
 variabele...
 
 Er is een groot verschil tussen:
-1)  new(p1);              2)  new(p1);
+
+1) new(p1);              2)  new(p1);
 p1^ := 25;                p1^ := 25;
 new(p2);                  p2 := p1;
 p2^ := 25;
 
 Er geldt na afloop:
-1)  p1^ = p2^             2)  p1^ = p2^
+
+1) p1^ = p2^             2)  p1^ = p2^
 twee variabelen           een variabele
 p1 <> p2                  p1 = p2
 
@@ -124,7 +122,6 @@ geven; hij wijst dan nergens naar.
 
 Voorbeeld:
 p1 := nil;
-
 
 Een gecreeerde variabele kunnen we ook weer vernietigen en
 wel met de standaard-procedure DISPOSE.
@@ -135,7 +132,6 @@ dispose(p);
 Hierna  is de  variabele p^  vernietigd; de geheugenruimte
 die door  deze variabele bezet werd is weer vrijgegeven en
 is dus weer beschikbaar. De pointer p is ongedefinieerd.
-
 
 ## T E N   S L O T T E
 
@@ -169,7 +165,6 @@ var startpunt, huidig : PTRrek;
 |          +-- op deze plek in de lijst ben ik nu
 |
 +------------- eerste element uit de lijst (de 'wortel')
-
 
 Bij lijsten wordt de waarde NIL gebruikt om het einde van de
 lijst  aan te  geven (je  moet de pointer(s) zelf die waarde

@@ -52,7 +52,7 @@
  last works just as in basic, the only restriction is that the
  type may not change, e.g. don't assign a real to an integer.
 
- Besides the normal operators (+, -, *, (), AND, OR, XOR,
+ Besides the normal operators (+, -, \*, (), AND, OR, XOR,
  NOT), there are also 'functions' like CHR, ORD, ROUND, TRUNC,
  ABS, ARCTAN, COS, EXP, FRAC, INT, LN, SIN, SQR, SQRT, etc.
  Most of them you already know if you program in BASIC. If you

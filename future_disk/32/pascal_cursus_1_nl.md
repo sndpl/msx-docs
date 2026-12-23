@@ -1,4 +1,5 @@
-# Pascal (1)
+
+# Pascal (1)
 
  Men heeft mij gevraagd om een cursus PASCAL te schrijven. En
  omdat ik PASCAL een goede, gestructureerde en leuke taal
@@ -7,11 +8,11 @@
  Voordat ik ga beginnen met het echte werk, geef ik eerst een
  korte inleiding over wat PASCAL precies inhoudt. PASCAL is
  vernoemd naar de wiskundige Blaise Pascal die van 1623 tot
- 1662 leefde. Blaise Pascal was ÇÇn van de grootste wiskundige
+ 1662 leefde. Blaise Pascal was één van de grootste wiskundige
  die de wereld gekend heeft. Hij heeft onder andere de
  fundamenten gelegd van het kansrekenen. Maar het bekenste wat
  Blaise Pascal heeft gedaan (buiten zijn bekende driehoek) is
- het constru◊ren van een rekenmachine. Deze machine kon veel
+ het construëren van een rekenmachine. Deze machine kon veel
  rekenkundige berekeningen uitvoeren, en dat terwijl het
  geheel alleen maar uit tandwielen en dergelijke bestond
  (probeer je dat eens voor te stellen).
@@ -19,7 +20,7 @@
  Rond 1970 dook de naam PASCAL (geheel in hoofdletters) weer
  op. Dit omdat ene Professor Niklaus Wirth het leuk vond om
  zijn zojuist ontwikkelde programeertaal te vernoemen naar
- Blaise Pascal. En deze taal is nu hÇÇl bekend. De meeste
+ Blaise Pascal. En deze taal is nu héél bekend. De meeste
  mensen hebben er ervaring mee, of hebben er wel van gehoord.
  Het voordeel van PASCAL boven BASIC is de gestructureerdheid.
  Is het verplicht bij BASIC om commentaar te plaatsen (zeker
@@ -108,6 +109,7 @@
  (standaard) PASCAL niet kan).
 
  Hier volgt een voorbeeld programma in PASCAL :
+
 ```
  PROGRAM simpel (INPUT,OUTPUT);
 
@@ -142,6 +144,7 @@
      Writeln;
    END.             (* hoofdprogramma *)
 ```
+
 Jeroen 'PASCAL is leuk' Smael
 
  P.S. (1) Veel plezier met het uitpluizen van beide

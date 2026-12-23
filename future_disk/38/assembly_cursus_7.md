@@ -1,5 +1,4 @@
-ASSEMBLY CURSUS 7
-
+# ASSEMBLY CURSUS 7
 
 Dit is alweer het zevende deel van de assembly cursus,
 tenminste, als ik me niet vergis. Maar goed, het is niet
@@ -12,8 +11,7 @@ volgende FD dan al een antwoord. Maar goed, voor deze keer
 heb ik nog wel een onderwerpje, namelijk werken met BCD-
 getallen
 
-
-  BCD-GETALLEN
+## BCD-GETALLEN
 
 Het idee voor dit onderwerp kreeg ik tijdens het maken van
 het spelletje dat deze keer op de FD staat. Ik had namelijk
@@ -33,12 +31,12 @@ maar niet te gebruiken.
 
 Goed, BCD-getallen dus. BCD wil niets anders zeggen dan
 Binary Coded Decimal. In gewoon Nederlands houdt dit in dat
-je met 4 bits ��n getal aangeeft en dat betekent dat je met
+je met 4 bits één getal aangeeft en dat betekent dat je met
 1 byte 2 getallen kunt weergeven. Een klein voorbeeldje om
 alles te illustreren:
 
-9 is en blijft negen.
-19 wordt &b0001 1001 = &h19
+9 is en blijft negen.\
+19 wordt &b0001 1001 = &h19\
 52 wordt &b0101 0010 = &h52
 
 Okee, dit lijkt me nu wel duidelijk. Nu is een notatie
@@ -73,11 +71,10 @@ er niet uitkomen, lees deze tekst dan nog eens of kijk eens
 in de file CALC.GEN (staat op deze FD) en dan zal het wel
 duidelijk zijn.
 
-
-     RLD/RRD
+## RLD/RRD
 
 Voor het vermenigvuldigen/delen van BCD-getallen is het
-handig om getallen ��n plek naar links of naar rechts op te
+handig om getallen één plek naar links of naar rechts op te
 kunnen schuiven. Hiervoor heeft de Z80 ook instructies,
 namelijk RLD en RRD. Het gebruik hiervan is ietwat lastiger
 dan bij gewone schuifinstructies, maar echt lastig is het
@@ -88,51 +85,50 @@ en het getal op adres HL, waarbij RLD natuurlijk naar links
 schuift en RRD naar rechts. De werking van de instructies
 blijkt uit het volgende schemaatje:
 
-RLD:
-           >--->--->--->--->
-           !               !
-   &b0000 0000     &b0000 0000
-           !          ! !  !
-           <---<---<--- <---
-    reg A               (HL)
+RLD:\
+\>--->--->--->--->\
+!               !\
+&b0000 0000     &b0000 0000\
+!          ! !  !\
+\<---\<---\<--- \<---\
+reg A               (HL)
 
-RRD
-           <---<---<---<---<
-           !               !
-   &b0000 0000     &b0000 0000
-           !          ! !  !
-           --->--->---> --->
-    reg A               (HL)
+RRD\
+\<---\<---\<---\<---\<\
+!               !\
+&b0000 0000     &b0000 0000\
+!          ! !  !\
+--->--->---> --->\
+reg A               (HL)
 
 Om alles nog wat duidelijker te maken, komen hier nog twee
 voorbeeldjes:
 
-RLD:
-A: &h04
-HL: &hC000
+RLD:\
+A: &h04\
+HL: &hC000\
 (HL): &h59
 
 Na afloop van de instructie RLD is het resultaat:
 
-A: &h05
-HL: &hC000
+A: &h05\
+HL: &hC000\
 (HL): &h94
 
-RRD:
-A: &h04
-HL: &hC000
+RRD:\
+A: &h04\
+HL: &hC000\
 (HL): &h59
 
 Na afloop van de instructie RRD is het resultaat:
 
-A: &h09
-HL: &hC000
+A: &h09\
+HL: &hC000\
 (HL): &h45
 
 Volgens mij moeten jullie nu ook wel in staat zijn om een
 vermenigvuldigings-routine te programmeren. Als het toch
 niet lukt, kijk dan eventjes naar de routines in CALC.GEN
 en dan zal alles (hoop ik) wel duidelijk zijn.
-
 
 Arjan
