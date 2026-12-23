@@ -1,6 +1,5 @@
 # M U I Z E N I S S E N
 
-
 Het valt me telkens weer  op  dat  er  op  MSX  maar  weinig
 gebruik gemaakt wordt van de muis. Dit in tegenstelling  tot
 andere systemen  waar  de  muis  een  absolute  noodzaak  is
@@ -10,10 +9,9 @@ gebruiker. Het is toch fantastisch dat er zo'n doosje is dat
 als je het  beweegt  een  gelijksoortige  beweging  van  een
 voorwerp op het scherm teweeg brengt!
 
-
 ## D E   G E S C H I E D E N I S
 
-De muis is ��n van de belangerijkste  computerontwikkelingen
+De muis is één van de belangerijkste  computerontwikkelingen
 van de afgelopen 15 jaar. Voorheen moesten  alle  commando's
 domweg ingetikt worden en dat maakte de computer  niet  echt
 toegankelijk voor het grote publiek omdat de  besturing  van
@@ -29,7 +27,6 @@ verandering in toen  computers  goedkoper  werden  omdat  de
 produktie  omhoog  ging.  Plotseling  werden  massaal  video
 kaarten (en losse VDP's) gemaakt die de muis nu ook voor het
 grote publiek toegankelijk maakten.
-
 
 ## D E   M U I Z E N   V A N   N U
 
@@ -51,6 +48,7 @@ kwaliteit zijn).
 
 Er zijn ruwweg 3 soorten muizen, waarvan  er  twee  weer  op
 elkaar lijken, nl:
+
 - de elektro mechanische muis
 - de opto mechanische muis
 - de optische muis
@@ -65,7 +63,7 @@ gleed waardoor de as niet draaide.  Dit  slippen  werd  weer
 veroorzaakt doordat de pot-meter  teveel  wrijvingsweerstand
 genereerde. Verder sleten de  pot-meters  snel  waardoor  de
 weerstandsmeting niet meer goed  ging.  Deze  muizen  worden
-tegenwoordig niet meer gemaakt en wie er ��n heeft moet  dat
+tegenwoordig niet meer gemaakt en wie er één heeft moet  dat
 ding maar in de kast leggen,  want  het  kon  wel  eens  een
 museumstuk worden.
 
@@ -95,7 +93,6 @@ afgelegde afstand tussen twee metingen aan  de  computer  af
 die deze meting dan in een positie omzet. Dit  gebeurd  door
 de afstand bij de vorige positie op te tellen.
 
-
 ## D E   M U I S   L E E S A K T I E
 
 Er  is in  het verleden nogal wat verwarring geweest over de
@@ -117,6 +114,7 @@ staat in (PORT) de waarde 10111111B en in (PORT+1) de waarde
 00010000B
 
 GTMOUS:
+
 - Lees PSG register 15
 - Wis bit 6, dit geeft aan dat de muis in poort 1 zit
 (Zet bit 6 om aan te geven dat de muis in poort 2 zit)
@@ -130,15 +128,14 @@ XL/YL = Bit 0-3 van X/Y offset
 - Lees YH
 - Lees YL
 Dit lezen is niet eenvoudig omdat de muis  niet  automatisch
-weet wanneer ��n van de waarden gelezen is. Om aan  de  muis
+weet wanneer één van de waarden gelezen is. Om aan  de  muis
 te vertellen dat je de  waarde  gelezen  hebt,  moet  bit  4
 (indien de muis in poort 2 zit bit 5) van  PSG  register  15
-ge�nverteerd  worden.  Als  tijdens  de  volgende  leesaktie
+geïnverteerd  worden.  Als  tijdens  de  volgende  leesaktie
 register  15  weer  geschreven  wordt  zal   de   muis   dit
-ge�nverteerde bit zien waarop het  beestje  de  volgende  te
+geïnverteerde bit zien waarop het  beestje  de  volgende  te
 lezen waarde op zijn 4  bits  databus  zet.  Na  een  kleine
 wachttijd wordt deze waarde dan uit register 14 gelezen.
-
 
 ## E E N   M U I S B E S T U R I N G S P R O G R A M M A
 
@@ -176,15 +173,14 @@ page 0 twee sprites initialiseert en alle andere sprites weg
 definieert. Je  merkt het  al, dit  programma bevat meer dan
 alleen maar een simpele muisbesturing.
 
-
 ## H O E   W E R K T   H E T ?
 
 Als het programma opgestart wordt zullen eerst de  benodigde
-sprites ge�nitialiseerd worden. Daarna  zal  naar  een  muis
+sprites geïnitialiseerd worden. Daarna  zal  naar  een  muis
 gezocht worden (CHKPRT) die in de variabele (PORT &  PORT+1)
 aangeeft of en in welke poort de muis zich bevindt. Is  geen
 muis aangesloten dan zal de waarde 0  in  (PORT)  staan.  Nu
-wordt nog een interruptroutine ge�nstalleerd  die  bij  elke
+wordt nog een interruptroutine geïnstalleerd  die  bij  elke
 interrupt de sprites zal herplaatsen.
 
 Verder zal de routine ook altijd met  de  cursorkeys  werken
@@ -199,7 +195,7 @@ MSX1 werkt,  maar dat  dan wel de muisplaats en initialiseer
 routines herschreven moeten worden.
 
 Voor meer informatie over het hoe en wat van sprites moet ik
-jullie naar ��n van mijn eerdere artikelen verwijzen die  op
+jullie naar één van mijn eerdere artikelen verwijzen die  op
 de GENIC ClubGuide Special #2 staat.
 
 Het programma staat los op  deze  disk  (hoop  ik)  en  heet
@@ -213,4 +209,4 @@ stormvloed van programma's zien die de muis  gebruiken,  dat
 spreekt voor zich (ik bedoel dus dat ik hoop dat dit  muisje
 nog een staartje krijgt).
 
-Alex van der Wal                
+Alex van der Wal

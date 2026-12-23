@@ -35,7 +35,6 @@ bestaat uit het volgende.
 lengte teller gevolgd door de naam van de label in 8
 bits ASCII.
 
-
 ## H E T   C O N T R O L   F I E L D
 
 De volgende link items worden gevolgd door een naam veld:

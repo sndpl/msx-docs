@@ -1,6 +1,5 @@
 # H Y B R I D E   P R O G R A M M E R E N   ( 1  )
 
-
 ## I N L E I D I N G
 
 Dit is het eerste deel van een serie artikelen waarin ik wat
@@ -13,7 +12,6 @@ letten.
 
 Maar  eerst zal  ik uitleggen  waar de  naam hybride vandaan
 komt.
-
 
 ## H Y B R I D E
 
@@ -31,7 +29,6 @@ kruising tussen twee programmeertalen. Bij MSX is dat altijd
 BASIC en machinetaal. Ik ga er in deze artikelen van uit dat
 de  lezer  zowel  BASIC  als machinetaal  in redelijke  mate
 beheerst.
-
 
 ## G R E N Z E N
 
@@ -53,21 +50,24 @@ variabelentabel)  kunnen worden  aangepast. Ditzelfde  wordt
 gedaan  door  een  RUN"FILENAAM.BAS"  of  LOAD"FILENAAM.BAS"
 instructie, er wordt dan door de BASIC interpreter eerst een
 NEW uitgevoerd,  en daarna wordt het BASIC programma geladen
-en (bij  RUN) ge�xecuteerd. U kunt dus na het veranderen van
+en (bij  RUN) geëxecuteerd. U kunt dus na het veranderen van
 TXTTAB   ook  een  RUN"FILENAAM.BAS"  of  LOAD"FILENAAM.BAS"
 commando geven.
 
 U  kunt   in  BASIC  het  startadres  van  BASIC  als  volgt
 veranderen: (veranderen naar &HC000)
+
 ```
 POKE&HF677,&HC0
 POKE&HF676,1
 POKE&HC000,0
 NEW
 ```
+
 Het  kan  ook  vanuit  een  programma. Stel  u wilt  dat het
 programma  "EXAMPLE.BAS"  op  &HC000 staat.  U kunt  dat als
 volgt programmeren:
+
 ```
 10 'EXAMPLE.BAS
 20 IF PEEK(&HF677)<>&HC0 OR PEEK(&HF676)<>1 THEN
@@ -75,6 +75,7 @@ POKE&HF677,&HC0:POKE&HF676,1:POKE&HC000,0:
 RUN"EXAMPLE.BAS"
 30 .....
 ```
+
 Vanaf regel  30 kunt u uw eigen programma invullen, save het
 programma  als  "EXAMPLE.BAS".  Wordt dit  programma geladen
 terwijl  het adres al goed staat, dan wordt er direct verder
@@ -89,14 +90,13 @@ Ook  achter het  BASIC programma  is nog een gebied dat door
 machinetaal gebruikt  kan worden.  Dit kan voor BASIC worden
 beschermd met de CLEAR instructie.
 
-
 ## C L E A R
 
 Dit   is  een   veelgebruikte  (en   meestal  noodzakelijke)
 instructie bij  hybride programmeren.  Eerst maar  de syntax
 van het CLEAR commando:
 
-CLEAR [<stringruimte>][,<adres>]
+CLEAR [\<stringruimte>][,\<adres>]
 
 Voor  de stringruimte  moet een  grootte in  bytes voor  het
 datagebied voor  strings worden  ingevuld. Standaard  is dit
@@ -138,7 +138,6 @@ Behalve de stack worden ook de File Control Blocks (niet die
 van de BDOS, maar van Disk BASIC, 267 bytes per stuk, aantal
 in te stellen met MAXFILES) verplaatst.
 
-
 ## D E   B O V E N G R E N S
 
 De ondergrens  van het  machinetaalprogramma wordt  dus door
@@ -149,19 +148,19 @@ Het  systeemgebied  van  de  MSX  begint  namelijk op  adres
 &HF380,  dus  het  gebied  tot  &HF37F  is  vrij  voor eigen
 gebruik.
 
-Bij ��n  of meer  aangesloten diskdrives  wordt de  situatie
+Bij één  of meer  aangesloten diskdrives  wordt de  situatie
 anders. De diskROM gebruikt namelijk een stuk geheugen onder
 &HF380  als werkgeheugen,  en de  grootte van dat werkgebied
-kan  behoorlijk vari�ren.  Dit is afhankelijk van het aantal
+kan  behoorlijk variëren.  Dit is afhankelijk van het aantal
 diskdrives  en  de  grootte  (enkelzijdig  of  dubbelzijdig)
 daarvan.
 
 Meestal  heeft een MSX2 computer 2 softwarematige drives, en
-��n  hardwarematige.   Sommige  luxe  modellen  hebben  twee
+één  hardwarematige.   Sommige  luxe  modellen  hebben  twee
 hardwarematige drives (een hardwarematige drive is een echte
 diskdrive,  waar  je  een diskette  in kunt  steken, en  een
 softwarematige  drive is een drive die door de diskROM wordt
-ondersteund.  Heeft  een  computer  maar ��n  hardwarematige
+ondersteund.  Heeft  een  computer  maar één  hardwarematige
 drive,  dan  zal  de  diskROM  de  softwarematige  B:  drive
 simuleren met  een "Insert  diskette for  drive B:" op de A:
 drive).   De   tweede   softwarematige   drive   kan  worden
@@ -203,7 +202,6 @@ geeft,  omdat CLEAR de waarde van HIMEM verandert. Het CLEAR
 commando hoort  trouwens vooraan  het BASIC programma, omdat
 het alle variabelen wist.
 
-
 ## V E I L I G E   B O V E N G R E N S
 
 Bij bovenstaande  methode moet er toch een bovengrens worden
@@ -212,7 +210,6 @@ het  liefst  een  waarbij  niet met  [CTRL] hoeft  te worden
 opgestart.  Houd  de  bovengrens  altijd  zo  laag mogelijk.
 &HD7FF  is  een zeer  veilige waarde,  die met  vrijwel geen
 enkele configuratie problemen zal geven.
-
 
 ## S T A C K
 
@@ -235,7 +232,6 @@ BASIC te geven:
 - Werkgebied Disk BASIC
 - Werkgebied BIOS
 
-
 ## H I M E M   O P S L A A N
 
 Als  de  besturing  aan  het  eind  van  het programma  weer
@@ -257,10 +253,10 @@ Bij  hybride programmeren  wordt het  USR commando van BASIC
 het  meeste  gebruikt.  Met  DEFUSR  kunnen  10 machinetaal-
 routines worden gedefinieerd. Dit gaat als volgt:
 
-DEFUSR<nummer>=<adres>
+DEFUSR\<nummer>=\<adres>
 
-Waarbij  voor <nummer>  een getal van 0 t/m 9 wordt ingevuld
-(weglaten  =  0)  en  voor  <adres>  het  beginadres  van de
+Waarbij  voor \<nummer>  een getal van 0 t/m 9 wordt ingevuld
+(weglaten  =  0)  en  voor  \<adres>  het  beginadres  van de
 machinetaalroutine. Voorbeeld:
 
 DEFUSR3=&HD000
@@ -274,14 +270,15 @@ stuk,   en  is  dus  20  bytes  lang.  POKE  &HF39A,0:  POKE
 
 Het  aanroepen  van  een  machinetaalroutine  gaat  door het
 opvragen van  een waarde!  Het USR commando is dus eigenlijk
-een  functie. Aan  het USR commando kan ��n parameter worden
+een  functie. Aan  het USR commando kan één parameter worden
 meegegeven. De syntax luidt als volgt:
 
-USR<nummer>(<parameter>)
+USR\<nummer>(\<parameter>)
 
-Voor  het  <nummer>  moet  weer  een  getal  van  0-9 worden
+Voor  het  \<nummer>  moet  weer  een  getal  van  0-9 worden
 ingevuld. De  parameter kan  niet worden weggelaten. Het USR
 commando wordt als functie gebruikt. Een paar voorbeelden:
+
 ```
 U=USR(0)
 PRINT USR3("HALLO")
@@ -290,6 +287,7 @@ PRINT USR6(3)*USR7("D")
 P=3+USR(8.8354743)
 X=LEN(USR9(5))
 ```
+
 Als  de  waarde van  USRx wordt  opgevraagd, wordt  naar het
 adres  dat   met  DEFUSRx  is  gedefinieerd  gesprongen.  De
 parameter   kan   door   het   machinetaalprogramma   worden
@@ -312,6 +310,7 @@ met  de ruimte  die de  opslag van  zo'n variabele in beslag
 neemt (bij  de stringvariabele  is dat  exclusief de  string
 zelf!). Een tabel:
 
+```
 (VALTYP)        Soort variabele:        Voorbeelden:
 ------------------------------------------------------------
 2               integer (INT)           A%, 32767
@@ -319,15 +318,18 @@ zelf!). Een tabel:
 4               enkele precisie (SNG)   A!, 1.23456
 8               dubbele precisie (DBL)  A#, 1.2345678901234
 ------------------------------------------------------------
+```
 
 Deze  waarde wordt bovendien in het A register geladen. Wilt
 u  bijvoorbeeld  voordat  u  verdergaat met  de rest  van de
 routine controleren  of de parameter wel een integer is, dan
 ziet dat er in ML zo uit:
+
 ```
         CP      2               ; parameter INT?
         RET     NZ              ; nee, dan einde
 ```
+
 Het  HL   register  bevat   altijd  de  waarde  &HF7F6,  het
 beginadres  van DAC. Bij parameters van de typen INT, DBL en
 SNG wordt de inhoud in DAC opgeslagen. Dit gaat als volgt:
@@ -360,7 +362,7 @@ BASIC.
 
 Als  de  machinetaalroutine geen  variabele aan  BASIC hoeft
 terug te  geven, dan kunt u de machinetaalroutine gewoon met
-een  RET be�ndigen.  Anders moet  voor de  RET eerst  DAC en
+een  RET beïndigen.  Anders moet  voor de  RET eerst  DAC en
 VALTYP met de juiste waarde worden gevuld.
 
 Zet  de  juiste  waarde  in  VALTYP.  Is het  dezelfde soort
@@ -379,11 +381,10 @@ routine door  USR. BASIC  kijkt daar  namelijk helemaal niet
 naar.  Het vullen van HL en A (bij strings DE) met de juiste
 waarden is alleen maar extra service van BASIC.
 
-Waar BASIC  w�l naar  kijkt is  de inhoud  van VALTYP  en de
+Waar BASIC  wèl naar  kijkt is  de inhoud  van VALTYP  en de
 inhoud van DAC. Bij INT, DBL en SNG variabelen is het vullen
 van  DAC met  de juiste  waarde voldoende. Bij strings is er
 echter een probleem.
-
 
 ## S T R I N G S
 
@@ -421,12 +422,12 @@ daarover heb  ik onvoldoende documentatie. Gelukkig komt het
 toch   zelden  voor   dat  je  een  machinetaalroutine  wilt
 schrijven waarbij het resultaat een string is.
 
-
 ## H O O F D L E T T E R S
 
 De eerste  voorbeeld assemblerlisting zet van de string alle
 kleine    letters   om   in   hoofdletters.   Hier   is   de
 assemblerlisting, regelmatig onderbroken voor uitleg.
+
 ```
 ; C A P S . A S M
 ; Zet alle kleine letters in een string om in hoofdletters
@@ -441,9 +442,11 @@ FCERR:  EQU   &H475A          ; BIOS error "Illegal
         CP    3
         JP    NZ,FCERR        ; error als geen string
 ```
+
 Register A  bevat de  soort variabele.  Dit moet  een string
 zijn,  met code 3. CP 3 vergelijkt A met de waarde 3. Is het
 niet gelijk (NZ) dan volgt er een Illegal function call.
+
 ```
         LD    A,(DE)
         AND   A
@@ -456,11 +459,13 @@ niet gelijk (NZ) dan volgt er een Illegal function call.
         LD    A,(DE)
         LD    H,A             ; HL=beginadres
 ```
+
 Hier  wordt  de stringdescriptor  gelezen. De  descriptor (=
 "beschrijver") begint  op het  adres waar  DE naar wijst. De
 lengte  van de string wordt in B gezet en het beginadres van
 de string  in HL. Als het een lege string is wordt er meteen
 teruggesprongen naar BASIC.
+
 ```
 LOOP:   LD    A,(HL)
         CP    "a"
@@ -476,10 +481,12 @@ NEXT:   INC   HL
         RET                   ; VALTYP en DAC hoeven niet
                               ; te worden veranderd
 ```
+
 Dit gedeelte zet de kleine letters om in hoofdletters. Eerst
 wordt er  gecontroleerd of het teken wel tussen a en z ligt.
 Zo  ja, dan  wordt bit  5 gereset.  Met een voorbeeld kunt u
 zien hoe dat werkt. Een paar binaire ASCII codes:
+
 ```
 A       &B01000001
 a       &B01100001
@@ -488,6 +495,7 @@ s       &B01110011
             ^
             bit 5
 ```
+
 Zoals  u ziet  bepaalt bit  5 of  het een  hoofd- of  kleine
 letter is (0=hoofd, 1=klein).
 
@@ -495,31 +503,39 @@ De string wordt in dit voorbeeld gewoon overschreven. Stel u
 heeft   bovenstaande   assemblerlisting   geassembleerd,  de
 machinetaal  staat  dus  op  adres  &HD000. Dan  kunt u  het
 volgende BASIC programma uitvoeren:
+
 ```
 10 DEFUSR=&HD000
 20 A$="Sunrise"
 30 B$=USR(A$)
 ```
+
 In  dit geval  bevatten zowel A$ als B$ na afloop "SUNRISE".
 Mag de  waarde van  A$ niet  verloren gaan,  dan kunt  u het
 voorbeeld zo doen:
+
 ```
 10 DEFUSR=&HD000
 20 A$="Sunrise"
 30 Q$=A$:B$=USR(Q$)
 ```
+
 Er gebeurt iets grappigs als u met een constante werkt:
+
 ```
 10 DEFUSR=&HD000
 20 U$=USR("Sunrise")
 ```
+
 Na  het  RUNnen  van  dit  programma bevat  de variabele  U$
 uiteraard "SUNRISE". Typt u nu maar eens LIST in. Dit is wat
 u dan te zien krijgt:
+
 ```
 10 DEFUSR=&HD000
 20 U$=USR("SUNRISE")
 ```
+
 Dus  ook in  het BASIC programma is de tekst in hoofdletters
 omgezet.  Dit  komt  omdat  de BASIC  interpreter de  string
 descriptor in  dit geval  gewoon naar de constante "Sunrise"
@@ -528,12 +544,12 @@ in het BASIC programma laat wijzen.
 U snapt nu wel dat het doorgeven van strings van machinetaal
 aan BASIC nogal problematisch gaat. Andersom gaat het prima.
 
-
 ## T E K S T J E   P R I N T E N
 
 Dit  is  een  goed voorbeeld  van een  string doorgeven  aan
 machinetaal. Onderstaande assemblerlisting zet de string die
 als parameter aan USR wordt doorgegeven op het scherm.
+
 ```
 ; P R I N T S T R . A S M
 ; Print een string
@@ -559,8 +575,10 @@ FCERR:  EQU   &H475A          ; BIOS error "Illegal
         LD    A,(DE)
         LD    H,A             ; HL=beginadres
 ```
+
 Dit  gedeelte  is bijna  gelijk aan  de vorige  routine, het
 haalt de stringdescriptor op.
+
 ```
 PRINT:  LD    A,(HL)          ; haal teken
         CALL  &HA2            ; teken naar scherm
@@ -569,17 +587,18 @@ PRINT:  LD    A,(HL)          ; haal teken
 
         RET
 ```
+
 Dit  gedeelte zet  de string  op het  scherm, en gebruikt de
 BIOS routine  CHPUT (&HA2).  De volgende routine bewijst dat
 het  doorgeven van  getallen in  beide richtingen geen enkel
 probleem oplevert.
-
 
 ## R E K E N E N
 
 Onderstaande  routine  doet iets  ontzettend moeilijks,  hij
 telt 1  op bij  het getal  dat als  parameter aan  USR wordt
 meegegeven!!! Geweldig he?!
+
 ```
 ; P L U S 1 . A S M
 ; Telt 1 op bij een getal
@@ -599,18 +618,23 @@ ILLEGA: EQU   &H475A
         LD    (DAC+2),HL      ; geef waarde door aan BASIC
         RET
 ```
+
 Deze routine  behoeft geen  uitleg meer,  alle uitleg  is al
 eerder  in dit  artikel gegeven.  Toch zit  er hier  wel een
 addertje onder het gras. Typt u bijvoorbeeld:
+
 ```
 PRINT USR(3)
 ```
+
 Dan  zet  de computer  netjes een  4 op  het scherm.  Typt u
 echter:
+
 ```
 A=3
 PRINT USR(A)
 ```
+
 Dan  volgt er  een Illegal  function call.  Hoe kan dat? Dat
 komt omdat  alle variabelen  (tenzij anders  bepaald met een
 DEF commando) automatisch van het DBL type zijn. Overal waar
@@ -618,17 +642,18 @@ A  staat moet u dus A# lezen. En natuurlijk krijg je dan een
 illegal  function  call,  omdat  VALTYP dan  een 8  bevat in
 plaats van een 2. Deze fout kan worden voorkomen door DEFINT
 A te typen, of door achter elke A een % te plaatsen.
+
 ```
 DEFINT A
 A=3
 PRINT USR(A)
 ```
+
 Dit  werkt wel.  Nog een  laatste opmerking:  alle registers
 mogen worden  veranderd door  een routine  die met USR wordt
 aangeroepen  (behalve  natuurlijk  SP,  want  dan kan  er na
 afloop  niet  meer  worden  teruggesprongen  naar  de  BASIC
 interpreter).
-
 
 ## T O T   S L O T
 

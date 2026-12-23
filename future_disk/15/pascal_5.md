@@ -1,85 +1,101 @@
-
-                           PASCAL 5
-                           ========
+# Pascal cursus 5
 
- ����  Alweer deel 5 van deze cursus! Wat gaat de tijd toch
- ����  snel. Deze keer een kleine cursus, omdat het over
- ����  een gemakkelijk onderwerp handeld. Deze cursus
- ����  behandeld namelijk het maken van eigen types.
+*PASCAL 5 \========*
 
- Bij het declareren van een variabele konden we tot nog toe
- alleen maar kiezen uit de standaard type's (integer, real,
- boolean, etc.). In PASCAL is het echter ook mogelijk om je
- eigen type's te maken en wel als volgt:
+Alweer deel 5 van deze cursus! Wat gaat de tijd toch
+snel. Deze keer een kleine cursus, omdat het over
+een gemakkelijk onderwerp handeld. Deze cursus
+behandeld namelijk het maken van eigen types.
 
-   TYPE
-     OpsomType    = {Item1,Item2,Item3};
-     SubrangeType = 1..10;
-     ArrayType    = ARRAY[1..10] OF AnderType;
+Bij het declareren van een variabele konden we tot nog toe
+alleen maar kiezen uit de standaard type's (integer, real,
+boolean, etc.). In PASCAL is het echter ook mogelijk om je
+eigen type's te maken en wel als volgt:
 
- Je kunt dus een opsommingstype maken bijvoorbeeld:
+```
+TYPE
+  OpsomType    = {Item1,Item2,Item3};
+  SubrangeType = 1..10;
+  ArrayType    = ARRAY[1..10] OF AnderType;
+```
 
-   DagenVanDeWeek = {Maandag,Dindag,Woensdag,Donderdag,Vrijdag,
-                     Zaterdag,Zondag}
+Je kunt dus een opsommingstype maken bijvoorbeeld:
 
- Of een subrangetype (van elk ander type). Bijvoorbeeld:
+```
+DagenVanDeWeek = {Maandag,Dindag,Woensdag,Donderdag,Vrijdag,
+                  Zaterdag,Zondag}
+```
 
-   DagenVanDeMaand = 1..31  (* integers dus *)
+Of een subrangetype (van elk ander type). Bijvoorbeeld:
 
- Of een ARRAY type. Bijvoorbeeld:
+DagenVanDeMaand = 1..31  (\* integers dus \*)
 
-   WekenVanEenJaar = ARRAY[1..52] OF DagenVanDeWeek
+Of een ARRAY type. Bijvoorbeeld:
 
- Vervolgens kun je de types gebruiken, maar let wel goed op met
- toekenningen e.d. Neem bijvoorbeeld het volgende:
+WekenVanEenJaar = ARRAY[1..52] OF DagenVanDeWeek
 
-   VAR
-     Dag : DagenVanDeWeek;
+Vervolgens kun je de types gebruiken, maar let wel goed op met
+toekenningen e.d. Neem bijvoorbeeld het volgende:
 
- Dan mag
+```
+VAR
+  Dag : DagenVanDeWeek;
+```
 
-   Dag:=Maandag;
+Dan mag
 
- Maar niet
+```
+Dag:=Maandag;
+```
 
-   Write("Geef dag : ");
-   Readln(Dag);
+Maar niet
 
- De type's verschillen immers. Bij Readln lees je een integer,
- real of string, maar niet een DagenVanDeWeek.
+```
+Write("Geef dag : ");
+Readln(Dag);
+```
 
- Wat ook niet kan is
+De type's verschillen immers. Bij Readln lees je een integer,
+real of string, maar niet een DagenVanDeWeek.
 
-   Dag:=Maandag;
-   Writeln("Het is vandaag ",Dag);
+Wat ook niet kan is
 
- En wel om dezelde reden als bij Readln. Wat wel kan is
+```
+Dag:=Maandag;
+Writeln("Het is vandaag ",Dag);
+```
 
-   Dag:=Maandag;
-   CASE Dag OF
-     Maandag : Write("Maandag");
-     Dinsdag : write("Dinsdag");
-     .
-     .
-     .
+En wel om dezelde reden als bij Readln. Wat wel kan is
 
- Experimenteer maar eens een beetje met het cre�ren van eigen
- type's en je zult zien dat dit heel handig kan zijn.
+```
+  Dag:=Maandag;
+  CASE Dag OF
+    Maandag : Write("Maandag");
+    Dinsdag : write("Dinsdag");
+    .
+    .
+    .
 
- Een functie die een beetje met deze type declaratie te maken
- heeft is de IN functie. Deze werkt als volgt:
+Experimenteer maar eens een beetje met het creëren van eigen
+type's en je zult zien dat dit heel handig kan zijn.
+```
 
-   IF Dag IN {Maandag,Dinsdag,Woensdag,Donderdag,Vrijdag} THEN
-     writeln("Dit is een werkdag");
+Een functie die een beetje met deze type declaratie te maken
+heeft is de IN functie. Deze werkt als volgt:
 
- Je kunt dus met IN kijken of de waarde van een variabele in
- een gegeven verzameling zit. Die verzameling moet je wel eerst
- opsommen, maar dat is een kleine prijs om te betalen tegenover
- (in dit geval) 5 IF statements.
+```
+IF Dag IN {Maandag,Dinsdag,Woensdag,Donderdag,Vrijdag} THEN
+  writeln("Dit is een werkdag");
+```
 
- Zo, dit was kort maar krachtig(NvdR: geloof je dat nou
- zelf?).
+Je kunt dus met IN kijken of de waarde van een variabele in
+een gegeven verzameling zit. Die verzameling moet je wel eerst
+opsommen, maar dat is een kleine prijs om te betalen tegenover
+(in dit geval) 5 IF statements.
 
- Jeroen "Ik beloof beterschap" Smael
+Zo, dit was kort maar krachtig(NvdR: geloof je dat nou
+zelf?).
 
-                                                 C YA @!!
+Jeroen "Ik beloof beterschap" Smael
+
+## C YA @!!

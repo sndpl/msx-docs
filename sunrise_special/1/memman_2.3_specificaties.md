@@ -1,6 +1,5 @@
 # M E M M A N   2 . 3   S P E C I F I C A T I E S
 
-
 File : MM23SPEC.TXT
 Datum: 19 september 1991
 Door : Ries Vriend / Ramon van der Winkel - c  MST
@@ -9,12 +8,11 @@ Deze  tekst  bevat  de  informatie  die  nodig  is  voor het
 schrijven  van   MemMan  2.3   toepassingsprogramma's.  Voor
 specifieke  specificaties omtrend het programmeren van TSR's
 wordt echter  verwezen naar  de technische documentie die te
-vinden  is  op  de `TSR-Development  disk'. Hierop  staan de
+vinden  is  op  de \`TSR-Development  disk'. Hierop  staan de
 volledige  TSR specificaties  en enkele TSR ontwikkel tools.
 Deze disk  kan besteld  worden bij  het MST,  zie voor  meer
 informatie   hierover  de  LezersService  van  MSX  Computer
 Magazine.
-
 
 Wijzigingen in MemMan 2.3 ten opzichte van versie 2.2:
 
@@ -28,20 +26,19 @@ worden.
 opgevraagd   waarop   XTsrCall   rechtstreeks   kan   worden
 aangeroepen.
 
--  De funtie status (31) is verbeterd. De totale hoeveelheid
+- De funtie status (31) is verbeterd. De totale hoeveelheid
 bruikbaar  werkgeheugen  in  de  computer  wordt  nu correct
 gemeld, ook onder MSX-DOS2.
 
--  De  Alloc  (10)  functie  herkent  nu  ook  geheugen  dat
+- De  Alloc  (10)  functie  herkent  nu  ook  geheugen  dat
 beschikbaar komt wanneer de DOS2 RAMdisk wordt verwijderd of
 verkleind! Het  maakt daarbij  niet meer  uit of  de RAMdisk
-wordt aangemaakt voor- of nadat MemMan werd ge�nstalleerd.
+wordt aangemaakt voor- of nadat MemMan werd geïnstalleerd.
 
--  De  interne  stack  van  MemMan  die  gebruikt worden  om
+- De  interne  stack  van  MemMan  die  gebruikt worden  om
 functieaanroepen  te verwerken is vergroot tot 240 bytes, in
 plaats van 160. In de praktijk bleek dat de functiestack van
 MemMan 2.2 te krap was om geneste "tsrCalls" te verwerken.
-
 
   G E B R U I K T E   T E R M I N O L O G I E
 
@@ -69,8 +66,9 @@ de  Reserved status  te geven. Dit kan met de functie SetRes
 (11). Normaal  gesproken hoeft  een segment niet de Reserved
 status gegeven te worden.
 
-
-            D E   P R I N C I P E S
+```
+D E   P R I N C I P E S
+```
 
 MemMan  verdeelt het  aanwezige geheugen in segmenten van 16
 kB. Voordat  een segment gebruikt mag worden moet het worden
@@ -105,11 +103,12 @@ stack  (meestal) en een grote hoeveelheid systeemvariabelen.
 Er zitten  nogal wat  haken en ogen aan het wegschakelen van
 dat alles.
 
-
-     F U N C T I E O M S C H R I J V I N G
+```
+F U N C T I E O M S C H R I J V I N G
+```
 
 MemMan  functies kunnen  worden uitgevoerd  door een aanroep
-van de  `Extended BIOS' of EXTBIO hook, op adres &HFFCA. Het
+van de  \`Extended BIOS' of EXTBIO hook, op adres &HFFCA. Het
 device ID van MemMan - 'M' oftewel &H4D - moet in register D
 worden  geplaatst. Register E dient het MemMan functienummer
 te bevatten.  Na aanroep  van een MemMan functie kunnen alle
@@ -139,7 +138,7 @@ wordt aangeroepen.
 Een  functie-aanroep  via  de  EXTBIO  hook  kan echter  een
 bijzonder  grote   stack  vereisen.  Dit  wordt  veroorzaakt
 doordat  alle uitbreidings-modules  die aan  de EXTBIO  hook
-gekoppeld  zijn  elkaar aanroepen,  net zo  lang totdat  ��n
+gekoppeld  zijn  elkaar aanroepen,  net zo  lang totdat  één
 module de  functieaanroep herkent. Wanneer er tussendoor ook
 nog  interrupts  afgehandeld  worden,  kan  het stackgebruik
 sterk  oplopen. Al  met al kan gesteld worden dat er bij een
@@ -169,7 +168,6 @@ een      grote       stack      vereist,       omdat      de
 interrupt-verwerkingsroutine  enkele tientallen  bytes op de
 stack plaatst.
 
-
 Naam   : Use0
 Nummer : 0
 Functie: Aanschakelen van een segment op pagina 0
@@ -188,7 +186,6 @@ afhandelingsroutine  of  de  FastUse0  functie. De  adressen
 waarop deze  routines aangeroepen  kunnen worden, kunnen via
 de info functie (50) worden verkregen.
 
-
 Naam   : Use1
 Nummer : 1
 Functie: Aanschakelen van een segment op pagina 1
@@ -203,7 +200,6 @@ afhandelingsroutine  of  de  FastUse1  functie. De  adressen
 waarop deze  routines aangeroepen  kunnen worden, kunnen via
 de info functie (50) worden verkregen.
 
-
 Naam   : Use2
 Nummer : 2
 Functie: Aanschakelen van een segment op pagina 2
@@ -217,7 +213,6 @@ rechtstreekse     aanroep    van     de    MemMan    functie
 afhandelingsroutine  of  de  FastUse2  functie. De  adressen
 waarop deze  routines aangeroepen  kunnen worden, kunnen via
 de info functie (50) worden verkregen.
-
 
 Naam   : Alloc
 Nummer : 10
@@ -237,7 +232,7 @@ Bit 7 6 5 4 3 2 1 0
 | |                              11 = FSEG
 | +--------------> 1 = Prefereer TPA oftewel het
 |                      standaard MSXDOS RAM slot
-+----------------> 1 = Prefereer onge�xpandeerd (dus
++----------------> 1 = Prefereer ongeëxpandeerd (dus
                        snel) slot
 
 De bits 5 tot en met 2 zijn niet gebruikt en moeten 0 zijn.
@@ -246,19 +241,17 @@ Mocht  een PSEG type aangevraagd, maar niet beschikbaar zijn
 wordt -  indien mogelijk  - een FSEG ter beschikking gesteld
 die dan het PSEG kan vervangen.
 
-
 Naam   : SetRes
 Nummer : 11
 Functie: Segment de Reserved status geven
 In     : HL = Segmentcode
 
-Geeft  een segment  de `Reserved-status';  zodat het segment
+Geeft  een segment  de \`Reserved-status';  zodat het segment
 niet automatisch wordt vrij gegeven na aanroep van de IniChk
 routine. Normaal  gesproken hoeven  programma's de  reserved
 status   niet  te   zetten,  behalve  als  een  programma  -
 bijvoorbeeld een  Ramdisk -  een segment  voor eigen gebruik
 zeker wil stellen.
-
 
 Naam   : DeAlloc
 Nummer : 20
@@ -274,7 +267,6 @@ opgeheven.
 Segmenten die  ook door  DOS2 beheerd worden, worden door de
 DeAlloc functie weer ter beschikking gesteld van DOS2.
 
-
 Naam   : ClrRes
 Nummer : 21
 Functie: Reserved status van het segment opheffen
@@ -283,7 +275,6 @@ In     : HL = Segmentcode
 Het  is niet  nodig deze  functie vlak  voor DeAlloc  aan te
 roepen. DeAlloc heft zelf de Reserved status van het segment
 op.
-
 
 Naam   : IniChk
 Nummer : 30
@@ -299,12 +290,11 @@ een  unCrash  uitgevoerd en  worden de  segmentcodes van  de
 actief  aangeschakelde  sloten berekend  en opgeslagen  voor
 CurSeg.
 
-De IniChk  functie mag  slechts ��n  keer door  ieder MemMan
+De IniChk  functie mag  slechts één  keer door  ieder MemMan
 toepassings  programma aangeroepen worden. Dit aanroepen van
 IniChk dient  te gebeuren  voordat de  overige functies  van
 MemMan  aangroepen worden.  TSR programma's  mogen de IniChk
 functie nooit aanroepen.
-
 
 Naam   : Status
 Nummer : 31
@@ -350,7 +340,6 @@ Een snellere variant van deze functie is FastCurSeg routine.
 gebruikt.  Het  adres  waarop deze  routine aangeroepen  kan
 worden is via de Info functie (50) op te vragen.
 
-
 Naam   : StoSeg
 Nummer : 40
 Functie: Huidige segmenten stand opslaan
@@ -373,7 +362,6 @@ verkregen.
 Natuurlijk  kunnen  ook  de  (Fast)CurSeg functies  gebruikt
 worden om de momentele segment-stand op te vragen.
 
-
 Naam   : RstSeg
 Nummer : 41
 Functie: Opgeslagen segment-stand actief maken
@@ -391,7 +379,6 @@ verkregen.
 
 Natuurlijk  kunnen ook de (Fast)Use functies gebruikt worden
 om een segment-stand te herstellen.
-
 
 Naam   : Info
 Nummer : 50
@@ -434,11 +421,11 @@ Een  exacte  beschrijving van  de bovenstaande  functies kan
 gevonden worden  bij de  MemMan functie  waarvan het  nummer
 tussen haakjes is aangegeven.
 
-Houd echter onder de aandacht dat de `snelle' functies op de
+Houd echter onder de aandacht dat de \`snelle' functies op de
 volgende punten van de gewone MemMan functies verschillen:
 
 fastUse0-2: Schakelt een segment in in een bepaalde geheugen
-pagina. Zie de omschrijving bij de memMan `Use' functies.
+pagina. Zie de omschrijving bij de memMan \`Use' functies.
 
 tsrCall:  Register   [DE]  wordt   ongewijzigd  aan  de  TSR
 doorgegeven.  Dit in tegenstelling tot functie 63 (TsrCall),
@@ -493,7 +480,6 @@ overige uitbreidingen  die aan deze hook gekoppeld zijn niet
 aangeroepen.  Hierdoor blijft  het stack  gebruik beperkt en
 wordt de verwerkingssnelheid verhoogd.
 
-
 Naam   : XTsrCall
 Nummer : 61
 Functie: Roep het driver-entry van een TSR aan
@@ -513,7 +499,6 @@ of   gebruik   de  MemMan   functie-afhandelingsroutine.  De
 adressen  waarop  deze routines  aangeroepen kunnen  worden,
 kunnen via de info functie (50) worden opgevraagd.
 
-
 Naam   : GetTsrID
 Nummer : 62
 Functie: Bepaal TSR ID code
@@ -522,7 +507,6 @@ In     : HL = Pointer naar de TsrNaam (12 tekens).
 Uit    : Gevonden: Carry clear (NC)
          BC = TSR ID code
 Anders  : Carry set (C)
-
 
 Naam   : TsrCall
 Nummer : 63
@@ -539,7 +523,6 @@ moet namelijk in dat register geplaatst worden.
 Bij de Fast-TsrCall routine treedt deze complicatie niet op;
 het  adres  van  deze  routine kan  middels de  info functie
 opgevraagd worden.
-
 
 Naam   : HeapAlloc
 Nummer : 70
@@ -559,25 +542,22 @@ noodzakelijk is dat ze zich in pagina 3 bevinden - kunnen op
 de heap worden geplaatst.
 
 Aangevraagde   blokken   geheugen   uit   de  heap   blijven
-onbruikbaar voor andere programma's totdat een `HeapDeAlloc'
+onbruikbaar voor andere programma's totdat een \`HeapDeAlloc'
 is uitgevoerd (functie 71).
 
 De grootte  van de heap kan worden ingesteld door middel van
 het configuratie programma CFGMMAN.
-
 
 Naam   : HeapDeAlloc
 Nummer : 71
 Functie: Geef geAlloceerde ruimte van de heap weer vrij
 In     : HL = Startadres van de ruimte
 
-
 Naam   : HeapMax
 Nummer : 72
 Functie: Geef de lengte van het grootste vrije blok geheugen
 in de heap terug
 Uit    : HL = Lengte van het grootste vrije blok
-
 
 D E   S T A C K   O N D E R   M E M M A N
 
@@ -603,7 +583,6 @@ Wanneer  echter  via  een  interslot  call een  BIOS routine
 rechtstreeks  aangeroepen wordt,  dient de stack in pagina 2
 of 3  te staan.  Reserveer in  dat geval  minimaal 150 bytes
 voor de stack.
-
 
 Appendix 1: BIOS aanroepen onder Turbo Pascal
 

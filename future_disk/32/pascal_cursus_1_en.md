@@ -100,4 +100,6 @@ agreed.
    END.             (* mainprogram *)
 ```
 
-                                  Jeroen 'PASCAL is fun' Smael
+```
+Jeroen 'PASCAL is fun' Smael
+```

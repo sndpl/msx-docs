@@ -1,6 +1,5 @@
 # R E L O C A T A B L E   A S S E M B L E R E N
 
-
 Eerst  even  dit:  ik  ga bij  dit stukje  uit van  de GEN80
 assembler en de L80 linker. Omdat deze programma's onder DOS
 draaien, gaat het hier dus ook automatisch over '.COM'-files
@@ -8,7 +7,6 @@ als resultaat.
 
 Naast GEN80 kun je bijvoorbeeld ook met M80 en RMAC reloca-
 table assembleren.
-
 
 ## N O R M A A L   A S S E M B L E R E N
 
@@ -34,7 +32,6 @@ Doordat  iedere keer  dat je  de listing assembleert de hele
 programmatekst  moet  worden  verwerkt  kan dit,  vooral bij
 lange listings, enorm veel tijd kosten.
 
-
 ## R E L O C A T A B L E   A S S E M B L E R E N
 
 Maar  het kan ook  anders, en dat  anders  heet 'relocatable'
@@ -59,7 +56,6 @@ hebt geschreven  opnieuw gebruiken  in je  volgende program-
 ma's.  Je  kunt  zo dus  een bibliotheek  van kant  en klare
 modules  opbouwen.
 
-
 ## W E R K W I J Z E
 
 Bij  relocatable  assembleren ga je er  van uit dat een lang
@@ -82,7 +78,6 @@ Na  het schrijven  van de  modules en het assembleren ervan,
 kun  je  alles  aan  elkaar gaan  knopen, het  'linken'. Dit
 linken  gebeurt  met een  apart programma,  de linker  (bij-
 voorbeeld LINK.COM of L80.COM).
-
 
 ## H E T   L I N K E N
 
@@ -114,7 +109,6 @@ naam van het programma moet worden.
 De '/e'  wil zeggen  dat de  linker na  het wegschrijven van
 prognaam.com moet stoppen, zodat je weer in DOS zit.
 
-
 ## H E T   R E S U L T A A T
 
 Nu  heb   je  een  programma  op  disk  staan  met  de  naam
@@ -136,7 +130,6 @@ Zo'n batch ziet er dan bijvoorbeeld zo uit:
 gen80 %1
 l80 init,commando,diversen,edit,drawscr,getconv,monitor/n/e
 
-
 ## A S S S E M B L E R O P D R A C H T E N
 
 Een  assembler die in een relocatable mode kan worden gezet,
@@ -148,14 +141,13 @@ hebben, maar  dat staat  allemaal in  de handleiding  van je
 assembler.
 
 Je kunt GEN80 laten weten dat  je in  relocatable mode  wilt
-assembleren door op de eerste regel van je programma * R+ te
+assembleren door op de eerste regel van je programma \* R+ te
 zetten.
 
 Het  kan natuurlijk  ook door  gen80ins op te starten en die
 relmode vast  in het  programma te zetten. Als je nu iets in
 de  absolute mode wilt assembleren, dan kun je dat doen door
-op de eerste regel * R- te zetten.
-
+op de eerste regel \* R- te zetten.
 
 ## V O O R B E E L D
 
@@ -168,6 +160,5 @@ Het  programma geeft  een piepje,  wacht op een toetsdruk en
 drukt als  laatste 20  keer het ingedrukte teken af. Op zich
 niet  echt nuttig,   maar het  gaat dan  eigenlijk ook om de
 listings.
-
 
 Rudy Oppers

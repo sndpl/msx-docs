@@ -1,7 +1,5 @@
 # S E T   S C R O L L   I N   B A S I C
 
-
-
 ## I N L E I D I N G
 
 Op een  MSX2+ kan  (in BASIC) m.b.v. het SET SCROLL commando
@@ -9,7 +7,6 @@ een  vrijwel vloeiende  scroll beweging  krijgen. Omdat niet
 iedereen zelf  een vloeiende  scroll in  BASIC of  in ML kan
 programmeren,   leg  ik  in  deze  tekst  uit  hoe  je  heel
 gemakkelijk het SET SCROLL commando kunt gebruiken.
-
 
 ## S E T   S C R O L L
 
@@ -26,7 +23,6 @@ bij komt.
 In  de grafische  schermen scrollt  het hele  beeld wel goed
 maar krijg  je het sprites-blok te zien. Daar heb ik wel een
 truukje voor maar dat komt later.
-
 
 ## G E B R U I K
 
@@ -47,7 +43,6 @@ een  lus optellen van 0 tot 255 (of 511) en ook aftellen van
 links en de eerste naar
 rechts. Zo werkt dat ook met het verticaal scrollen.
 
-
 ## V D P ( 1 9  )  E N   V D P ( 2 4  )
 
 Het set  scroll commando  komt overeen  met VDP(19)  (of set
@@ -64,6 +59,7 @@ klein tabelletje  neergezet waarin  je kunt zien waarmee SET
 SCROLL  overeenkomt,  zoals  je ziet  is verticaal  scrollen
 hetzelfde als VDP(24).
 
+```
      HORIZONTAAL  -- VERTICAAL
 -------------------------------------------------
 |SET SCROLL | GETAL 0 TOT 255 | GETAL 0 TOT 255 |
@@ -72,13 +68,14 @@ hetzelfde als VDP(24).
 |-----------|-----------------|-----------------|
 |   VDP(24) |     N.V.T.      | GETAL 0 TOT 255 |
 -------------------------------------------------
-
+```
 
 ## V O O R B E E L D
 
 Dan  nu maar even een klein voorbeeld programaatje. Met de '
 geef ik  wat kommentaar.  Bedenk wel  dat dit  programmaatje
 ALLEEN voor MSX2+ bedoeld is.
+
 ```
 ; Dit programma is alleen voor grafische schermen 5 en 8
 
@@ -96,6 +93,7 @@ ALLEEN voor MSX2+ bedoeld is.
 110 SET SCROLL X2,Y2                   'SCROLLEN
 120 IF INKEY$="" THEN GOTO 70 ELSE END
 ```
+
 Je  kan eventueel  nog _BC  gebruiken en dan in regel 55 het
 rem (')  teken weghalen. Als je het programma RUNt zie je de
 tekst MSX 2+ over het beeld schuiven, de tekst gaat ook door

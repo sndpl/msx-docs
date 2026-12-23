@@ -1,10 +1,9 @@
 # D E   A R C H E O L O G I E   V A N   D E   M S X
 
-
 Ofwel:  waarom  een  vooruitziende  blik achteraf  beter was
 geweest
 
-## I N L E I D I N G 
+## I N L E I D I N G
 
 De tegenwoordige  MSX2, MSX2+  of turbo  R computers  lijken
 maar  in weinig  opzichten op hun MSX1-voorgangers van bijna
@@ -14,6 +13,7 @@ uitsluitend  gebruik van  goedkope standaardcomponenten, die
 goed verkrijgbaar  waren. De belangrijkste (LSI) componenten
 waren:
 
+```
 Type        Taken                        Fabrikant(en)
 ------------------------------------------------------------
 Z80A        processor                    Zilog, SGS, etc.
@@ -21,6 +21,7 @@ AY-3-8910   geluid, joystickpoorten      General Instruments
 8255 PPI    toetsenbord, slotselectie    Intel
           cassette, diverse led's
 9918A VDP   display                      Texas Instruments
+```
 
 Voor  de  rest  kon  gebruik  gemaakt  worden van  standaard
 (LS)TTL-, RAM-  en EPROM  IC's, aangevuld met wat ander spul
@@ -44,8 +45,7 @@ MSX-computers  ontbrak.   (Philips  heeft   ooit  eens   een
 cartridge  uitgebracht  met  alleen  een  printeraansluiting
 erop!)
 
-
-##H E T   G E H E U G E N - P R O B L E E M
+## H E T   G E H E U G E N - P R O B L E E M
 
 De  Z80  kan  helaas  niet  meer  dan  64  kB  aan  geheugen
 adresseren,  en dat  was zelfs toendertijd te weinig, vooral
@@ -67,8 +67,7 @@ BIOS onbereikbaar  maakt, tenzij  je ervoor  zorgt dat er in
 die  pagina ook slotselectieroutines aanwezig zijn. (MSX-DOS
 doet dit, maar daarover later meer.)
 
-
-##H E T   S E C U N D A I R E   S L O T R E G I S T E R
+## H E T   S E C U N D A I R E   S L O T R E G I S T E R
 
 Achteraf gezien  zal het dan ook niemand verbazen dat dit te
 weinig bleek, maar wat wel verbazend is, is de manier waarop
@@ -79,7 +78,7 @@ Op  zich is  het natuurlijk  al vreemd  om een memory-mapped
 register te  gebruiken als  er nog voldoende ongebruikte I/O
 adressen    zijn,   maar    dat   kun   je   hoogstens   een
 schoonheidsfoutje noemen.  Nee, waar het echte probleem ligt
-is   het  feit   dat  ieder  geâxpandeerd  slot  een  eigen,
+is   het  feit   dat  ieder  geëxpandeerd  slot  een  eigen,
 afzonderlijk slotselectie-register op 0FFFFh heeft! Dit feit
 en wat  de consequenties  hiervan zijn  realiseren maar heel
 weinig  mensen zich  ten volle,  dus laat  ik ze hier op een
@@ -93,30 +92,28 @@ Het  ongelukkige van  het secundaire  slotregister op 0FFFFh
 zit hem hierin, dat we juist pagina 3 moeten wegschakelen om
 het secundaire slotregister te kunnen bereiken, waardoor een
 secundaire  slots  selecteren  nogal  omslachtig  wordt  (de
-stappen met een * gebeuren in pagina 3):
+stappen met een \* gebeuren in pagina 3):
 
 1  - Schakel het gewenste primaire slot in, maar op pagina 3
 2  - Lees FFFF, complementeer, en onthoud de waarde
 3  - Bereken de nieuwe waarde, en schrijf naar FFFF
 4  - Herstel primair slot (situatie als voor 1)
 5  - Bereken nieuw primair slot op de gewenste pagina
-6* - Schrijf primair slotregister
-7* - De gewenste actie (lezen, schrijven of CALLen)
-8* - Herstel primair slotregister (situatie als voor 1)
+6\* - Schrijf primair slotregister
+7\* - De gewenste actie (lezen, schrijven of CALLen)
+8\* - Herstel primair slotregister (situatie als voor 1)
 9  - Schakel primair slot als bij 1
 10 - Schrijf oude waarde (uit 2) terug naar FFFF
 11 - Herstel primair slotregister (situatie als voor 1)
 
-
-Voor ongeâxpandeerde slots gaat 't simpeler:
+Voor ongeëxpandeerde slots gaat 't simpeler:
 
 1  - Bereken nieuw primair slot op de gewenste pagina
-2* - Schrijf primair slotregister
-3* - De gewenste actie (lezen, schrijven of CALLen)
-4* - Herstel primair slotregister (situatie als voor 1)
+2\* - Schrijf primair slotregister
+3\* - De gewenste actie (lezen, schrijven of CALLen)
+4\* - Herstel primair slotregister (situatie als voor 1)
 
-
-##D E   C O N S E Q U E N T I E S
+## D E   C O N S E Q U E N T I E S
 
 Die  ingewikkelde  secundaire  slotselectie  is niet  zonder
 gevolgen. Zo  moet iedere  slotselectieroutine heen  en weer
@@ -126,11 +123,11 @@ routine  in  pagina  3  kwijt  zouden kunnen.  MSX-DOS heeft
 hetzelfde probleem, en heeft het leeuwendeel van de routines
 in pagina 3 zitten, maar een deel zit verplicht in pagina 0.
 
-Een tweede  gevolg is  dat binnen een geâxpandeerd slot geen
+Een tweede  gevolg is  dat binnen een geëxpandeerd slot geen
 CALSLT ed. gedaan kan worden naar pagina 0, of het moest via
 aan  omweg zijn!  Dit kan  uiterst onaangename consequenties
 hebben  voor  computers  met  RAM  en  SUBROM  in  hetzelfde
-geâxpandeerde  slot,  of (erger  nog!) met  een geâxpandeerd
+geëxpandeerde  slot,  of (erger  nog!) met  een geëxpandeerd
 slot 0.  In het  eerste geval moet een omweg via de BIOS (de
 routine  EXTROM) gemaakt  worden, wat  lastig wordt  gemaakt
 door het feit dat CALSLT ook het IX-register gebruikt.
@@ -160,9 +157,7 @@ onbegrijpelijke  misser! Je  moet hier  wel de  conlusie uit
 trekken  dat   het  secundaire   slot  een  late  en  weinig
 doordachte toevoeging aan het MSX-systeem is.
 
-
-
-##H E T   I N T E R R U P T S Y S T E E M
+## H E T   I N T E R R U P T S Y S T E E M
 
 Ook  het  interruptsysteem  draagt  de sporen  van spaarzaam
 denken. Interrupts  veroorzaken altijd een sprong naar adres
@@ -186,8 +181,7 @@ behulp  van een PIC (priority interrupt controller) zoals de
 nauwelijks  extra kosten  met zich had meegebracht, maar het
 systeem wel een stuk sneller en flexibeler had gemaakt.
 
-
-##D E V I C E S
+## D E V I C E S
 
 Aan de  andere kant  is het  vreemd dat  juist een doordacht
 systeem  als  het  device-systeem op  de MSX  nooit gebruikt
@@ -201,8 +195,7 @@ Buiten  de devices  die standaard in BASIC zitten (CRT: GRP:
 CAS:  LPT:)  kunnen RS232-uitbreidingen  (COM:) hiermee  ook
 worden gebruikt.
 
-
-##C O N C L U S I E
+## C O N C L U S I E
 
 Bij het  uitdenken van  het MSX-systeem  is goed  nagedacht,
 maar  er  zijn  ook  blunders  gemaakt.  Iedere  computer is
@@ -213,7 +206,7 @@ systemen in belangrijke mate verloren ging.
 
 Wat betreft  het secundaire  slot systeem kun je je afvragen
 of  alle programmeurs  wel precies weten hoe het werkt. Alle
-Philips MSX2  computers hebben  het RAM in het geâxpandeerde
+Philips MSX2  computers hebben  het RAM in het geëxpandeerde
 slot  3 zitten,  wat inhoudt dat het secundaire slotregister
 altijd bereikbaar  is. Programma's die rucksichtslos op FFFF
 lezen  of schrijven zullen op die computers wel werken, maar

@@ -1,26 +1,26 @@
-# P C M   S A M P L E R 
+# P C M   S A M P L E R
 
-Een  van de leuke dingen van de turbo R is de ingebouwde PCM 
-sampler. Voor het opnemen en afspelen met deze PCM chip zijn 
-twee  nieuwe  BIOS  calls  aanwezig, die  we in  dit artikel 
+Een  van de leuke dingen van de turbo R is de ingebouwde PCM
+sampler. Voor het opnemen en afspelen met deze PCM chip zijn
+twee  nieuwe  BIOS  calls  aanwezig, die  we in  dit artikel
 zullen gaan bespreken.
 
-Bovendien  zal  het  programma  LONG  PCM worden  besproken, 
-waarmee  je zeer  lange samples kunt opnemen en afspelen. De 
-lengte van  deze samples  is het RAM geheugen plus 32 kB, op 
-een  standaard FS-A1ST is dit dus 288 kB en op een standaard 
-FS-A1GT  544  kB. Dit  programma maakt  gebruik van  de BIOS 
+Bovendien  zal  het  programma  LONG  PCM worden  besproken,
+waarmee  je zeer  lange samples kunt opnemen en afspelen. De
+lengte van  deze samples  is het RAM geheugen plus 32 kB, op
+een  standaard FS-A1ST is dit dus 288 kB en op een standaard
+FS-A1GT  544  kB. Dit  programma maakt  gebruik van  de BIOS
 calls.
 
-De  volgende  keer  zal  ik  uitleggen  hoe je  de PCM  chip 
-rechtstreeks kunt  aansturen. Hiervoor wordt onder andere de 
-systeem  counter van  de turbo  R gebruikt,  die dan ook zal 
+De  volgende  keer  zal  ik  uitleggen  hoe je  de PCM  chip
+rechtstreeks kunt  aansturen. Hiervoor wordt onder andere de
+systeem  counter van  de turbo  R gebruikt,  die dan ook zal
 worden besproken.
 
 Maar nu eerst de twee nieuwe BIOS calls.
 
+## N I E U W E   B I O S   C A L L S
 
-## N I E U W E   B I O S   C A L L S 
 ```
 Naam:    PCMPLY
 Adres:   &H0186 (MAIN ROM)
@@ -36,14 +36,16 @@ Invoer:  EHL = startadres
          bit 7:      0   RAM
                      1   VRAM
 ```
-Bij  gebruik van  alleen RAM zou een 16 bits adres voldoende 
-zijn, maar  omdat we ook met VRAM kunnen werken zijn 17 bits 
-noodzakelijk.  Daar wordt het DE register voor gebruikt, het 
-17de bit  van het  startadres staat in E en het 17de bit van 
-de  lengte  staat  in  D.  Voor  de  duidelijkheid een  paar 
+
+Bij  gebruik van  alleen RAM zou een 16 bits adres voldoende
+zijn, maar  omdat we ook met VRAM kunnen werken zijn 17 bits
+noodzakelijk.  Daar wordt het DE register voor gebruikt, het
+17de bit  van het  startadres staat in E en het 17de bit van
+de  lengte  staat  in  D.  Voor  de  duidelijkheid een  paar
 voorbeelden:
 
 1) Sample op adres &H9000-&HBFFF (RAM) afspelen op 5.25 kHz:
+
 ```
         LD   HL,&H9000
         LD   BC,&H3000  ; &HBFFF-&H9000+1 = &H3000
@@ -51,8 +53,10 @@ voorbeelden:
         LD   A,&B00000010
         CALL PCMPLY
 ```
-2) Sample op  adres &H04000-&H1BFFF (VRAM) afspelen op 15.75 
+
+2) Sample op  adres &H04000-&H1BFFF (VRAM) afspelen op 15.75
    kHz:
+
 ```
         LD   HL,&H4000
         LD   BC,&H8000  ; &H1BFFF-&H04000+1 = &H18000
@@ -60,6 +64,7 @@ voorbeelden:
         LD   A,&B10000000
         CALL PCMPLY
 ```
+
 ```
 Naam:    PCMREC
 Adres:   &H0189 (MAIN ROM)
@@ -73,24 +78,26 @@ Invoer:  EHL = startadres
          bit 3-6   : trigger
          bit 7     : zie PCMPLY
 ```
-Voor de  uitleg bij  EHL en DBC verwijs ik naar PCMPLY. Voor 
-bit  2 heb  ik zelf maar de naam "crunch mode" verzonnen, ik 
-weet niet  wat de offici�le naam hiervoor is. Als dit bit is 
-gezet  neemt "stilte"  veel minder geheugenruimte in beslag. 
-Een  extra  voordeel  is  dat  je  geen ruis  hoort bij  een 
-"stilte". Deze  mode wordt  bijvoorbeeld gebruikt  bij zowel 
-het   ingebouwde  programma  van  de  turbo  R  als  bij  de 
-meegeleverde sample  tool. Je  kunt duidelijk merken dat het 
+
+Voor de  uitleg bij  EHL en DBC verwijs ik naar PCMPLY. Voor
+bit  2 heb  ik zelf maar de naam "crunch mode" verzonnen, ik
+weet niet  wat de officiële naam hiervoor is. Als dit bit is
+gezet  neemt "stilte"  veel minder geheugenruimte in beslag.
+Een  extra  voordeel  is  dat  je  geen ruis  hoort bij  een
+"stilte". Deze  mode wordt  bijvoorbeeld gebruikt  bij zowel
+het   ingebouwde  programma  van  de  turbo  R  als  bij  de
+meegeleverde sample  tool. Je  kunt duidelijk merken dat het
 geheugen veel minder snel vol is als er weinig geluid is.
 
-De trigger kennen we al van de MSX-AUDIO sampler. Als PCMREC 
-wordt  aangeroepen wordt  gewacht met  opnemen totdat er een 
-signaal binnenkomt  dat de  triggerwaarde evenaart. Als er 0 
-wordt  ingevuld  voor  de  trigger  wordt  de  opname meteen 
+De trigger kennen we al van de MSX-AUDIO sampler. Als PCMREC
+wordt  aangeroepen wordt  gewacht met  opnemen totdat er een
+signaal binnenkomt  dat de  triggerwaarde evenaart. Als er 0
+wordt  ingevuld  voor  de  trigger  wordt  de  opname meteen
 gestart. Ook hier weer twee voorbeelden:
 
-1) Sample met 7.875 kHz opnemen van &H8300 tot &HD4FF (RAM), 
+1) Sample met 7.875 kHz opnemen van &H8300 tot &HD4FF (RAM),
    trigger is uit en crunch mode is aan:
+
 ```
         LD   HL,&H8300
         LD   BC,&H5200  ; &H8300-&HD4FF+1 = &H5200
@@ -98,8 +105,10 @@ gestart. Ook hier weer twee voorbeelden:
         LD   A,&B00000101
         CALL PCMREC
 ```
-2) Sample met  3.9375 kHz  opnemen van  &H13000 tot  &H13FFF 
+
+2) Sample met  3.9375 kHz  opnemen van  &H13000 tot  &H13FFF
    (VRAM), trigger is 10 en crunch mode is uit:
+
 ```
         LD   HL,&H3000
         LD   BC,&H1000  ; &H13000-&H13FFF+1 = &H1000
@@ -108,14 +117,14 @@ gestart. Ook hier weer twee voorbeelden:
         CALL PCMREC
 ```
 
-Het is  nu tijd  voor het  voorbeeldprogramma: LONG PCM. Dit 
-programma  is vanzelfsprekend ook onder dezelfde naam in het 
-softwaremenu te  vinden en zoals u van mij gewend bent staat 
-de  assemblerlisting in  ASCII formaat  op de  disk onder de 
+Het is  nu tijd  voor het  voorbeeldprogramma: LONG PCM. Dit
+programma  is vanzelfsprekend ook onder dezelfde naam in het
+softwaremenu te  vinden en zoals u van mij gewend bent staat
+de  assemblerlisting in  ASCII formaat  op de  disk onder de
 naam "LONGPCM.ASC". We gaan deze source nu bespreken.
 
-(Ik denk  dat het  wel verstandig  is om het programma eerst 
-eens  uit te  proberen, en  dan pas  de assemblerlisting  te 
+(Ik denk  dat het  wel verstandig  is om het programma eerst
+eens  uit te  proberen, en  dan pas  de assemblerlisting  te
 bestuderen.)
 
 ```
@@ -128,9 +137,9 @@ bestuderen.)
 ; Geen DOS2!!
 ```
 
-Om  het simpel  te houden  wordt DOS2  niet ondersteund, het 
-aansturen van  het geheugen  zou dan namelijk anders worden. 
-Bovendien  moet er dan rekening worden gehouden met de 32 kB 
+Om  het simpel  te houden  wordt DOS2  niet ondersteund, het
+aansturen van  het geheugen  zou dan namelijk anders worden.
+Bovendien  moet er dan rekening worden gehouden met de 32 kB
 RAM die DOS2 in beslag neemt, en dat doen we ook niet.
 
 ```
@@ -144,7 +153,7 @@ PCMPLY: EQU   &H0186
 LINL80: EQU   &HF3AE
 ```
 
-De  in  de  routine  gebruikte  BIOS  calls  en  systeem RAM 
+De  in  de  routine  gebruikte  BIOS  calls  en  systeem RAM
 adressen worden hier gedefinieerd.
 
 ```
@@ -166,10 +175,10 @@ adressen worden hier gedefinieerd.
         EI
 ```
 
-Hier wordt eerst de inhoud van I/O poort &HFE bewaard, zodat 
-we  die  straks  weer  kunnen  herstellen.  Verder  wordt de 
-computer  in R800  DRAM mode  gezet, en initialiseren we het 
-scherm.  De  R800  DRAM  mode is  noodzakelijk omdat  anders 
+Hier wordt eerst de inhoud van I/O poort &HFE bewaard, zodat
+we  die  straks  weer  kunnen  herstellen.  Verder  wordt de
+computer  in R800  DRAM mode  gezet, en initialiseren we het
+scherm.  De  R800  DRAM  mode is  noodzakelijk omdat  anders
 PCMREC alleen werkt bij lage frequenties.
 
 ```
@@ -185,30 +194,30 @@ MAIN:   LD    HL,WELKOM
         CALL  PRTDEC          ; getal in decimaal naar scherm
 ```
 
-Hier  wordt  eerste  MEMCOUNT  aangeroepen, mijn  standaard- 
-routine  om  de  grootte  van  de  actuele memory  mapper te 
-bepalen die we op Sunrise Special #1 al hebben behandeld. Ik 
-maak er  hier dus verder geen woorden aan vuil. Deze routine 
-geeft  in het A register de hoogste mapper pagina terug. Bij 
-256 kB is dit bijvoorbeeld 15. Deze waarde wordt opgeslagen. 
-Vervolgens  worden  de titel  e.d. op  het scherm  gezet, de 
-routine PRINTS drukt een string af die op adres HL begint en 
+Hier  wordt  eerste  MEMCOUNT  aangeroepen, mijn  standaard-
+routine  om  de  grootte  van  de  actuele memory  mapper te
+bepalen die we op Sunrise Special #1 al hebben behandeld. Ik
+maak er  hier dus verder geen woorden aan vuil. Deze routine
+geeft  in het A register de hoogste mapper pagina terug. Bij
+256 kB is dit bijvoorbeeld 15. Deze waarde wordt opgeslagen.
+Vervolgens  worden  de titel  e.d. op  het scherm  gezet, de
+routine PRINTS drukt een string af die op adres HL begint en
 eindigt met een 0.
 
-Vervolgens  wordt  de  hoeveelheid samplegeheugen  berekend. 
-MEMCNT telt automatisch het RAM dat voor DRAM wordt gebruikt 
-al  niet mee,  op een  turbo R  met 256  kB is  (MAXPGE) dus 
-gelijk aan 15-4 = 11. Er zijn dus 12 mapperpagina's, waarvan 
-er  een  (nr.  0)  nodig  is  voor  het  systeem RAM  en het 
-programma (die  mapper pagina staat dus op &HC000). (MAXPGE) 
-geeft  dus zonder verdere correctie het aantal memory mapper 
+Vervolgens  wordt  de  hoeveelheid samplegeheugen  berekend.
+MEMCNT telt automatisch het RAM dat voor DRAM wordt gebruikt
+al  niet mee,  op een  turbo R  met 256  kB is  (MAXPGE) dus
+gelijk aan 15-4 = 11. Er zijn dus 12 mapperpagina's, waarvan
+er  een  (nr.  0)  nodig  is  voor  het  systeem RAM  en het
+programma (die  mapper pagina staat dus op &HC000). (MAXPGE)
+geeft  dus zonder verdere correctie het aantal memory mapper
 pagina's (van 16 kB) dat voor samples vrij is.
 
-Dit vermenigvuldigen  we via MULUB met 16, het antwoord komt 
-in  HL. Vervolgens  tellen we er nog 112 bij op, omdat we de 
-onderste 16  kB van  het 128  kB grote  VRAM niet gebruiken. 
-Deze  waarde wordt  met PRTDEC  in decimaal  naar het scherm 
-gestuurd (met  voorloopnullen), deze standaardroutine zal ik 
+Dit vermenigvuldigen  we via MULUB met 16, het antwoord komt
+in  HL. Vervolgens  tellen we er nog 112 bij op, omdat we de
+onderste 16  kB van  het 128  kB grote  VRAM niet gebruiken.
+Deze  waarde wordt  met PRTDEC  in decimaal  naar het scherm
+gestuurd (met  voorloopnullen), deze standaardroutine zal ik
 een andere keer nog wel eens bespreken.
 
 ```
@@ -218,9 +227,9 @@ een andere keer nog wel eens bespreken.
         CALL  PRINTS
 ```
 
-Met WELKM2 wordt er nog een "kB" achter het zojuist geprinte 
-getal gezet, achter MENU gaat het complete menu schuil. (Het 
-is  misschien  handig  om  even  vooruit  te kijken  naar de 
+Met WELKM2 wordt er nog een "kB" achter het zojuist geprinte
+getal gezet, achter MENU gaat het complete menu schuil. (Het
+is  misschien  handig  om  even  vooruit  te kijken  naar de
 definites van WELKOM, WELKM2, MENU, etc.)
 
 ```
@@ -232,10 +241,10 @@ definites van WELKOM, WELKM2, MENU, etc.)
 FQ0:    CALL  PRINTS
 ```
 
-Hier wordt de actuele frequentie (15.75 kHz of 7.875 kHz) op 
-het  scherm  gezet.  Vanaf  FREQ0 en  FREQ1 staan  de juiste 
-teksten,  via  een voorwaardelijke  sprong wordt  HL met  de 
-juiste  waarde  geladen. Vervolgens  wordt de  juiste string 
+Hier wordt de actuele frequentie (15.75 kHz of 7.875 kHz) op
+het  scherm  gezet.  Vanaf  FREQ0 en  FREQ1 staan  de juiste
+teksten,  via  een voorwaardelijke  sprong wordt  HL met  de
+juiste  waarde  geladen. Vervolgens  wordt de  juiste string
 op het scherm gezet.
 
 ```
@@ -260,9 +269,9 @@ Hier hetzelfde, alleen nu voor de crunch mode.
         CALL  PRTDC2
 ```
 
-Bij de  trigger gaat het om een getal. Dit wordt in HL gezet 
-en vervolgens wordt PRTDC2 aangeroepen, een ingekorte versie 
-van  PRTDEC die  een decimaal  getal op  twee cijfers  print 
+Bij de  trigger gaat het om een getal. Dit wordt in HL gezet
+en vervolgens wordt PRTDC2 aangeroepen, een ingekorte versie
+van  PRTDEC die  een decimaal  getal op  twee cijfers  print
 (eventueel met voorloopnul).
 
 ```
@@ -277,19 +286,19 @@ van  PRTDEC die  een decimaal  getal op  twee cijfers  print
 LI0:    CALL  PRINTS          ; listen
 ```
 
-Tot slot van ons overzicht van de instellingen de instelling 
-"listen".  Hiermee  kan  het  binnenkomende  signaal  worden 
-beluisterd, handig  om het volume af te stellen. Let op: zet 
-dit alleen aan als er een extrne geluidsbron (bv. CD speler) 
-of  microfoon  op  de  externe  microfoonaansluiting  op  de 
-achterzijde  is aangesloten,  anders gaat  het geluid zingen 
+Tot slot van ons overzicht van de instellingen de instelling
+"listen".  Hiermee  kan  het  binnenkomende  signaal  worden
+beluisterd, handig  om het volume af te stellen. Let op: zet
+dit alleen aan als er een extrne geluidsbron (bv. CD speler)
+of  microfoon  op  de  externe  microfoonaansluiting  op  de
+achterzijde  is aangesloten,  anders gaat  het geluid zingen
 wat een afschuwelijke herrie tot resultaat heeft!
 
-Het  doorvoeren   van  het  binnenkomende  signaal  naar  de 
-luidspreker  gaat met  een OUT  &HA5,10, u  kunt dit  ook in 
-BASIC gebruiken! Met een OUT &HA5,0 wordt het weer uitgezet. 
-De  waarde  wordt  elke  keer  opnieuw  naar I/O  poort &HA5 
-gestuurd, omdat het wordt uitgezet bij aanroep van PCMPLY of 
+Het  doorvoeren   van  het  binnenkomende  signaal  naar  de
+luidspreker  gaat met  een OUT  &HA5,10, u  kunt dit  ook in
+BASIC gebruiken! Met een OUT &HA5,0 wordt het weer uitgezet.
+De  waarde  wordt  elke  keer  opnieuw  naar I/O  poort &HA5
+gestuurd, omdat het wordt uitgezet bij aanroep van PCMPLY of
 PCMREC.
 
 ```
@@ -308,16 +317,16 @@ GETKEY: CALL  CHGET
         CALL  &HA2
 ```
 
-Hier  wordt de  prompt ("Your choice please?") op het scherm 
-gezet. Vervolgens  wordt CHGET aangeroepen, die op een toets 
-wacht  en de  ASCII van die toets in A teruggeeft. We kijken 
-met voorwaardelijke  sprongen of het een toets tussen 1 en 7 
-is.  De carry  wordt bij  CP "1"  gezet als A kleiner is dan 
-&H31, de ASCII van "1". Bij een carry wordt het dus nog eens 
-geprobeerd. Bij  de tweede CP wordt er vergeleken met "7"+1, 
-als  A inderdaad  kleiner of  gelijk is aan 7 wordt de carry 
-niet gezet.  Anders moeten we het nog eens proberen. Bij een 
-goede  toets  wordt  AF  bewaard  en wordt  er een  linefeed 
+Hier  wordt de  prompt ("Your choice please?") op het scherm
+gezet. Vervolgens  wordt CHGET aangeroepen, die op een toets
+wacht  en de  ASCII van die toets in A teruggeeft. We kijken
+met voorwaardelijke  sprongen of het een toets tussen 1 en 7
+is.  De carry  wordt bij  CP "1"  gezet als A kleiner is dan
+&H31, de ASCII van "1". Bij een carry wordt het dus nog eens
+geprobeerd. Bij  de tweede CP wordt er vergeleken met "7"+1,
+als  A inderdaad  kleiner of  gelijk is aan 7 wordt de carry
+niet gezet.  Anders moeten we het nog eens proberen. Bij een
+goede  toets  wordt  AF  bewaard  en wordt  er een  linefeed
 (13,10) gegeven.
 
 ```
@@ -335,23 +344,23 @@ goede  toets  wordt  AF  bewaard  en wordt  er een  linefeed
         JP    (HL)            ; spring naar juiste routine
 ```
 
-Hier  wordt er aan de hand van het ingetoetse cijfer naar de 
-juiste routine gesprongen. Eerst halen we de eerder bewaarde 
-waarde van  A terug met een POP. Vervolgens trekken we er de 
-ASCII  van "1"  vanaf, zodat we een getal tussen 0 en 6. Met 
-ADD  A,A  wordt  dit  met  twee  vermenigvuldigd, omdat  een 
-sprongadres twee bytes in beslag neemt. Deze waarde wordt in 
-DE gezet  en vervolgens  bij het beginadres van de tabel met 
-sprongadressen  (dat in  HL staat)  opgeteld. Het  adres dat 
-hier staat wordt in DE gezet, en daarna met een EX DE,HL aan 
-HL  overgedragen.  De  JP  (HL) springt  tenslotte naar  het 
-juiste adres. Onthoud deze constructie goed, het is de beste 
+Hier  wordt er aan de hand van het ingetoetse cijfer naar de
+juiste routine gesprongen. Eerst halen we de eerder bewaarde
+waarde van  A terug met een POP. Vervolgens trekken we er de
+ASCII  van "1"  vanaf, zodat we een getal tussen 0 en 6. Met
+ADD  A,A  wordt  dit  met  twee  vermenigvuldigd, omdat  een
+sprongadres twee bytes in beslag neemt. Deze waarde wordt in
+DE gezet  en vervolgens  bij het beginadres van de tabel met
+sprongadressen  (dat in  HL staat)  opgeteld. Het  adres dat
+hier staat wordt in DE gezet, en daarna met een EX DE,HL aan
+HL  overgedragen.  De  JP  (HL) springt  tenslotte naar  het
+juiste adres. Onthoud deze constructie goed, het is de beste
 manier om een dergelijk menu te programmeren.
 
-Nu komen  de afzonderlijke  routines, die door het maken van 
-een  keuze  uit  het  menu  worden aangeroepen.  De routines 
-eindigen  met een  JP MAIN, waardoor het scherm wordt gewist 
-en het  menu opnieuw  opgebouwd. Vervolgens kan de gebruiker 
+Nu komen  de afzonderlijke  routines, die door het maken van
+een  keuze  uit  het  menu  worden aangeroepen.  De routines
+eindigen  met een  JP MAIN, waardoor het scherm wordt gewist
+en het  menu opnieuw  opgebouwd. Vervolgens kan de gebruiker
 zijn (of haar?) volgende keuze maken.
 
 ```
@@ -364,8 +373,8 @@ RECORD: LD    HL,RECTXT
         CALL  PRINTS
 ```
 
-Eerst  wordt er  gevraagd om  op een toets te drukken om met 
-het  opnemen   te  beginnen.   Vervolgens  wordt   de  tekst 
+Eerst  wordt er  gevraagd om  op een toets te drukken om met
+het  opnemen   te  beginnen.   Vervolgens  wordt   de  tekst
 "Recording..." op het scherm gezet.
 
 ```
@@ -386,10 +395,11 @@ CRNCH:  LD    A,(CRUNCH)
 REC:    LD    A,C
         PUSH  AF
 ```
-Eerst  samplen we  het VRAM vol. Hier wordt de juiste waarde 
-voor het  A register berekend. De trigger wordt met drie ADD 
-A,A  instrukties naar  bit 3-6  verplaatst. Met  een OR  128 
-wordt het  VRAM bit  gezet. Tot  slot worden  nog de  juiste 
+
+Eerst  samplen we  het VRAM vol. Hier wordt de juiste waarde
+voor het  A register berekend. De trigger wordt met drie ADD
+A,A  instrukties naar  bit 3-6  verplaatst. Met  een OR  128
+wordt het  VRAM bit  gezet. Tot  slot worden  nog de  juiste
 crunch en frequntie bits toegevoegd.
 
 ```
@@ -399,8 +409,8 @@ crunch en frequntie bits toegevoegd.
         CALL  PCMREC
 ```
 
-Het  eigenlijke  aanroepen van  de BIOS  routine wordt  hier 
-gedaan. De  eerste 16 kB VRAM wordt overgeslagen, hier staat 
+Het  eigenlijke  aanroepen van  de BIOS  routine wordt  hier
+gedaan. De  eerste 16 kB VRAM wordt overgeslagen, hier staat
 immmers de schermdata.
 
 ```
@@ -409,10 +419,10 @@ immmers de schermdata.
         LD    (PARAM),A
 ```
 
-We  hadden de berekende waarde voor A zojuist bewaard, zodat 
-we die  niet nog  een keer  hoeven te  berekenen. De trigger 
-moet nu echter worden uitgezet, omdat er anders een "gat" in 
-de opnamen komt bij de overgang van VRAM naar RAM. Uiteraard 
+We  hadden de berekende waarde voor A zojuist bewaard, zodat
+we die  niet nog  een keer  hoeven te  berekenen. De trigger
+moet nu echter worden uitgezet, omdat er anders een "gat" in
+de opnamen komt bij de overgang van VRAM naar RAM. Uiteraard
 wordt ook bit 7 (het VRAM bit) gewist.
 
 ```
@@ -431,10 +441,10 @@ RECLUS: LD    A,B
         JP    MAIN
 ```
 
-Nu is het RAM aan de beurt. Bovenstaande lus wordt voor alle 
-mapper pagina's die beschikbaar zijn voor samplen doorlopen. 
-De  juiste  waarde  wordt  naar  I/O  poort  &HFE  gestuurd, 
-vervolgens   wordt   PCMREC   met   de   juiste   parameters 
+Nu is het RAM aan de beurt. Bovenstaande lus wordt voor alle
+mapper pagina's die beschikbaar zijn voor samplen doorlopen.
+De  juiste  waarde  wordt  naar  I/O  poort  &HFE  gestuurd,
+vervolgens   wordt   PCMREC   met   de   juiste   parameters
 aangeroepen.
 
 ```
@@ -450,10 +460,10 @@ PLAY:   LD    HL,PLYTXT
         CALL  PCMPLY
 ```
 
-Eerst   worde  tekst   "Playing..."  op  het  scherm  gezet. 
-Vervolgens wordt de waarde voor het A register berekend. Bij 
-afspelen  is  dit veel  simpeler dan  bij opnemen,  het gaat 
-immers  alleen   om  de  frequentie  en  het  RAM/VRAM  bit. 
+Eerst   worde  tekst   "Playing..."  op  het  scherm  gezet.
+Vervolgens wordt de waarde voor het A register berekend. Bij
+afspelen  is  dit veel  simpeler dan  bij opnemen,  het gaat
+immers  alleen   om  de  frequentie  en  het  RAM/VRAM  bit.
 Vervolgens wordt de sample in het VRAM afgespeeld.
 
 ```
@@ -472,9 +482,9 @@ PLYLUS: LD    A,B
         JP    MAIN
 ```
 
-Deze lus  lijkt sprekend  op die  voor het  opnemen, verdere 
-uitleg is hier dan ook overbodig. Merk op dat het A register 
-nu  alleen de  frequentie bits  bevat, het  RAM/VRAM bit  is 
+Deze lus  lijkt sprekend  op die  voor het  opnemen, verdere
+uitleg is hier dan ook overbodig. Merk op dat het A register
+nu  alleen de  frequentie bits  bevat, het  RAM/VRAM bit  is
 immers 0.
 
 ```
@@ -486,9 +496,9 @@ CHFREQ: LD    A,(FREQUE)
         JP    MAIN
 ```
 
-Hier  wordt  er  geswitchd  tussen  15.75 en  7.875 kHz.  De 
-frequentie wordt aangegeven door bit 0 van (FREQUE), dit bit 
-wordt  met een  XOR 1  omgeklapt. Door  de JP  MAIN wordt de 
+Hier  wordt  er  geswitchd  tussen  15.75 en  7.875 kHz.  De
+frequentie wordt aangegeven door bit 0 van (FREQUE), dit bit
+wordt  met een  XOR 1  omgeklapt. Door  de JP  MAIN wordt de
 wijziging vanzelf op het scherm zichtbaar gemaakt.
 
 ```
@@ -500,11 +510,11 @@ CHCRUN: LD    A,(CRUNCH)
         JP    MAIN
 ```
 
-Analoog  aan   de  frequentie.  De  trigger  is  echter  wat 
-moeilijker,  omdat hier een getal tussen 0 en 15 moet worden 
-ingesteld.  We   zetten  daarom  eerst  een  tekstje  op het 
-scherm.  Vervolgens wordt de tekst "Trigger: " op het scherm 
-gezet met  daarachter de  actuele waarde. Hiervoor gebruiken 
+Analoog  aan   de  frequentie.  De  trigger  is  echter  wat
+moeilijker,  omdat hier een getal tussen 0 en 15 moet worden
+ingesteld.  We   zetten  daarom  eerst  een  tekstje  op het
+scherm.  Vervolgens wordt de tekst "Trigger: " op het scherm
+gezet met  daarachter de  actuele waarde. Hiervoor gebruiken
 we PRTDC2.
 
 ```
@@ -533,17 +543,17 @@ CURSOR: CALL  CHGET
         JR    CHTRG2
 ```
 
-Bij CURSOR wordt er op een toets gewacht. Is dit een spatie, 
-dan  is de  juiste waarde  blijkbaar bereikt  en kan  worden 
-teruggekeerd naar  het hoofdmenu.  Voor cursor  omhoog wordt 
-naar  de juiste  routine gesprongen.  Is het ook niet cursor 
-omlaag, dan  moet de  gebruiker het  nog maar  eens met  een 
-andere  toets  proberen  (we  springen  terug naar  cursor). 
-Cursor  omlaag was  nu dus  ingedrukt, en dus controleren we 
-eerst met  een AND  A of  A niet  toevallig gelijk is aan 0, 
-want  dan valt  er niets te verlagen. Is dit niet het geval, 
-dan wordt  A met  een verlaagd  en wordt  de nieuwe  trigger 
-waarde  opgeslagen. Door  naar CHTRG2  te springen  wordt de 
+Bij CURSOR wordt er op een toets gewacht. Is dit een spatie,
+dan  is de  juiste waarde  blijkbaar bereikt  en kan  worden
+teruggekeerd naar  het hoofdmenu.  Voor cursor  omhoog wordt
+naar  de juiste  routine gesprongen.  Is het ook niet cursor
+omlaag, dan  moet de  gebruiker het  nog maar  eens met  een
+andere  toets  proberen  (we  springen  terug naar  cursor).
+Cursor  omlaag was  nu dus  ingedrukt, en dus controleren we
+eerst met  een AND  A of  A niet  toevallig gelijk is aan 0,
+want  dan valt  er niets te verlagen. Is dit niet het geval,
+dan wordt  A met  een verlaagd  en wordt  de nieuwe  trigger
+waarde  opgeslagen. Door  naar CHTRG2  te springen  wordt de
 nieuwe waarde op het scherm gezet.
 
 ```
@@ -555,10 +565,10 @@ TRGUP:  LD    A,(TRIGGR)
         JR    CHTRG2
 ```
 
-De routine  voor trigger up is praktisch gelijk aan die voor 
-trigger down. Listen gaat weer net als frequentie en crunch, 
-met het verschil dat er hier wordt geswitchd tussen 10 en 0. 
-De  OUT (&HA5),A is eigenlijk overbodig, dit wordt immers in 
+De routine  voor trigger up is praktisch gelijk aan die voor
+trigger down. Listen gaat weer net als frequentie en crunch,
+met het verschil dat er hier wordt geswitchd tussen 10 en 0.
+De  OUT (&HA5),A is eigenlijk overbodig, dit wordt immers in
 MAIN al gedaan.
 
 ```
@@ -579,9 +589,9 @@ QUIT:   LD    HL,QUITTX
         RET
 ```
 
-Bij   het   verlaten   van  het   programma  wordt   er  een 
-afscheidstekst  op  het  scherm gezet.  Vervolgens wordt  de 
-inhoud  van I/O poort &HFE hersteld en wordt er teruggekeerd 
+Bij   het   verlaten   van  het   programma  wordt   er  een
+afscheidstekst  op  het  scherm gezet.  Vervolgens wordt  de
+inhoud  van I/O poort &HFE hersteld en wordt er teruggekeerd
 naar BASIC.
 
 ```
@@ -593,9 +603,9 @@ PRINTS: LD    A,(HL)
         JR    PRINTS
 ```
 
-Deze standaardroutine zet een string op het scherm. HL wijst 
-naar het  eerste teken  van de  string, de  string moet zijn 
-afgesloten   met  een   0.  Dit  is  een  van  de  bekendste 
+Deze standaardroutine zet een string op het scherm. HL wijst
+naar het  eerste teken  van de  string, de  string moet zijn
+afgesloten   met  een   0.  Dit  is  een  van  de  bekendste
 standaardroutines.
 
 ```
@@ -608,11 +618,11 @@ LIST_F: DB    0
 JPTAB:  DW    RECORD,PLAY,CHFREQ,CHCRUN,CHTRIG,LISTEN,QUIT
 ```
 
-Hierboven   het   numerieke   datagebied.  Hier   worden  de 
-variabelen  opgeslagen, bovendien  staat hier de sprongtabel 
-voor het  menu. Hieronder  volgt de  tekstdata, alle strings 
-die  in het programma met PRINTS op het scherm kunnen worden 
-gezet. (Nvdr.  Omdat de layout van de Special in 60 kolommen 
+Hierboven   het   numerieke   datagebied.  Hier   worden  de
+variabelen  opgeslagen, bovendien  staat hier de sprongtabel
+voor het  menu. Hieronder  volgt de  tekstdata, alle strings
+die  in het programma met PRINTS op het scherm kunnen worden
+gezet. (Nvdr.  Omdat de layout van de Special in 60 kolommen
 is, past het hier en daar niet echt lekker.)
 
 ```
@@ -650,8 +660,8 @@ RECTX2: DM    13,10,"Recording...",0
 PLYTXT: DM    13,10,"Playing...",0
 ```
 
-Onderstaande standaardroutine  zet het  getal in  HL op  het 
-scherm,  met voorloopnullen.  Deze routine  wordt een andere 
+Onderstaande standaardroutine  zet het  getal in  HL op  het
+scherm,  met voorloopnullen.  Deze routine  wordt een andere
 keer misschien nog eens behandeld.
 
 ```
@@ -684,8 +694,8 @@ EINDE:  LD    H,B
         RET
 ```
 
-De  volgende  standaardroutine  is al  op de  vorige Sunrise 
-Special  besproken, voor  uitleg verwijs  ik je dus naar die 
+De  volgende  standaardroutine  is al  op de  vorige Sunrise
+Special  besproken, voor  uitleg verwijs  ik je dus naar die
 Special.
 
 ```
@@ -739,22 +749,22 @@ RESTOR: OUT   (C),B
 BUFFER: DEFS  256
 ```
 
-## T O T   S L O T 
+## T O T   S L O T
 
-In het  softwaremenu vindt  u het programmaatje LONGPCM.BAS, 
-dat  de routine van disk laadt en start. Bovendien zorgt het 
+In het  softwaremenu vindt  u het programmaatje LONGPCM.BAS,
+dat  de routine van disk laadt en start. Bovendien zorgt het
 voor de terugkeer naar het softwaremenu.
 
-Ik wil er nog even op wijzen dat ik dit programma vooral heb 
-geschreven  om de  leerzaamheid, en  niet om  het nut. In de 
-routine komen  behalve het  samplen ook  andere dingen voor, 
-zoals  het maken  van een menu. Het ging mij er uiteindelijk 
-om om te laten zien hoe de BIOS routines PCMREC en PCMPLY in 
+Ik wil er nog even op wijzen dat ik dit programma vooral heb
+geschreven  om de  leerzaamheid, en  niet om  het nut. In de
+routine komen  behalve het  samplen ook  andere dingen voor,
+zoals  het maken  van een menu. Het ging mij er uiteindelijk
+om om te laten zien hoe de BIOS routines PCMREC en PCMPLY in
 de praktijk kunnen worden gebruikt.
 
-De volgende  keer zal  ik zoals beloofd het direct aansturen 
-van   de  samplechip   bespreken,  de   frequentie  kan  dan 
-bijvoorbeeld veel nauwkeuriger worden gekozen. Maar daarover 
+De volgende  keer zal  ik zoals beloofd het direct aansturen
+van   de  samplechip   bespreken,  de   frequentie  kan  dan
+bijvoorbeeld veel nauwkeuriger worden gekozen. Maar daarover
 de volgende keer meer.
 
 Stefan Boer

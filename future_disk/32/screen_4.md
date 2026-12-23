@@ -1,6 +1,5 @@
 # Screen 4
 
-
  Bij alle besprekingen van de MSX2 video chip, wordt er altijd
  aandacht besteed aan de bitmapped modes, screen 5 tot en met
  acht, maar nooit aan de mogelijkheden van Screen 4.
@@ -42,14 +41,15 @@
 
  Samenvattend komen we nu uit bij de drie tabellen:
 
-
 ## PATROON TABEL
 
  De locatie van de patroontabel in het videogeheugen kan
  worden ingesteld middels register 4:
 
-        Msb      7    6    5    4    3    2    1    0
-        Reg 4    0    0   A16  A15  A14  A13   1    1
+```
+Msb      7    6    5    4    3    2    1    0
+Reg 4    0    0   A16  A15  A14  A13   1    1
+```
 
  Als je de patroon tabel dus op adres nul wil laten beginnen,
  dan laad je register 4 met %b11.
@@ -57,10 +57,10 @@
  De patroontabel bestaat uit drie blokken van elk 256
  patterns. Hiermee is het mogelijk om het gehele scherm te
  vullen. Het eerste block bevat de informatie voor de de
- bovenste 64 beeldlijnen (0-63). Hieruit volgt al ÇÇn van de
+ bovenste 64 beeldlijnen (0-63). Hieruit volgt al één van de
  grappige eigenschappen van Screen 4, als je een patroon
  binnen lijn 0-63 en lijn 64-127 wil gebruiken, dan moet je
- dit patroon twee keer defini◊ren.
+ dit patroon twee keer definiëren.
 
  De opbouw van het patroon ziet er als volgt uit:
  &01
@@ -82,10 +82,9 @@
  video geheugen hebt, wordt dit nooit in een of ander databoek
  vermeld.
 
-
 ## KLEURENTABEL
 
- De kleurentabel bepaalt welke kleuren geassoci◊erd moeten
+ De kleurentabel bepaalt welke kleuren geassociëerd moeten
  worden met de nul en een in de patroon tabel. De plaats van
  de kleurentabel bepaal je met registers 3 en 10:
 
@@ -100,9 +99,9 @@
    aanvullen tot acht
  &00
 
- Waarbij de eerste nibble de kleur van de als 1 gedefini◊erde
+ Waarbij de eerste nibble de kleur van de als 1 gedefiniëerde
  patronen bepaald en de laagste nibble de kleur van de als 0
- gedefini◊erde. Dit kun je per lijn wijzigen.
+ gedefiniëerde. Dit kun je per lijn wijzigen.
 
 ## NAAM TABEL
 
@@ -113,16 +112,16 @@
   Msb      7    6    5    4    3    2    1    0
   Reg 2    0   A16  A15  A14  A13  A12  A11  A10
 
- In deze tabel bepaal je op welke plaats je gedefini◊erde
+ In deze tabel bepaal je op welke plaats je gedefiniëerde
  patronen terecht moeten komen. Positie nul in de tabel komt
- overeen moet coordinaat (0,0). Positie ÇÇn komt overeen moet
+ overeen moet coordinaat (0,0). Positie één komt overeen moet
  (8,0) enz. In deze bytes zet je het patroon nummer. Je hoeft
  je geen zorgen te maken om de kleurentabel, want deze is
  automatisch gekoppeld aan de patroontabel. Uiteraard bestaat
  deze tabel ook weer uit drie (vier) delen.
 
  Zo, nu hebben we alle data van screen4 besproken, laten we
- eens kijken hoe het in de praktijk werkt door middel van ÇÇn
+ eens kijken hoe het in de praktijk werkt door middel van één
  van de meest aansprekende voorbeelden: Space Manbow.
 
  Als we Space Manbow opstarten moeten we even door wat scherm
@@ -178,7 +177,7 @@
  Aangezien er bijna niemand aan deze eisen voldoet, maakt dan
  ook niemand iets op Screen 4. Alleen Jan van Valburg heeft
  ooit twee Screen 4 spellen gemaakt, Gianna Sisters en
- Retaliator. Oh ja, Çn ANMA natuurlijk met Troxx.
+ Retaliator. Oh ja, én ANMA natuurlijk met Troxx.
 
  Dus, als je ooit nog een Space Manbow wilt maken: leer teke-
  nen met beperkingen en gebruik allerlei truukjes om de
@@ -186,7 +185,6 @@
  kijken.
 
  Succes
-
 
 Jan-Willem van Helden
 

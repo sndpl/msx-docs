@@ -1,22 +1,19 @@
-# D E   P R O G R A M M E E R T A A L   C - D E E L   V I E R 
-                                                  
-          
-          
-## H E T   F I L E S Y S T E E M   V A N C - I N L E I D I N G 
-          
+# D E   P R O G R A M M E E R T A A L   C - D E E L   V I E R
+
+## H E T   F I L E S Y S T E E M   V A N C - I N L E I D I N G
+
 De meeste programmeertalen stammen nog uit de  tijd  van  de
 teletypes en de grote mainframes.  Alle  informatie  die  de
 computers toen konden tonen en verwerken bestond  uit  tekst
 en  getallen.  Dit  heeft  grote  invloed   gehad   op   het
 filesysteem van de huidige computers: deze zijn in  principe
-allemaal karakter- en byte-georiânteerd. Files worden gezien
+allemaal karakter- en byte-georiënteerd. Files worden gezien
 als een rij achter elkaar staande karakters of bytes. Wat al
 die bytes betekenen, en wat ermee gedaan moet worden mag  de
 gebruiker zelf beslissen. Vanuit C  kun  je  files  op  twee
 manieren benaderen: als binaire file en als tekstfile.
 
-
-## F I L E - H A N D L E S   E N   F I L E - P O I N T E R S 
+## F I L E - H A N D L E S   E N   F I L E - P O I N T E R S
 
 Wat enigszins verwarrend is, is het  feit  dat  C  eigenlijk
 twee verschillende niveaus van  fileroutines  kent.  Op  het
@@ -32,8 +29,7 @@ ontwikkeld.) De functies op dit niveau waren - voor zover ik
 weet - gewoon routines van het operating system, die  binnen
 C gebruikt werden.
 
-
-## F I L E   H A N D L E S 
+## F I L E   H A N D L E S
 
 Een file handle is in  feite  niets  anders  dan  een  klein
 geheel getal. Natuurlijk kan  de  gebruiker  niet  zelf  dit
@@ -54,41 +50,46 @@ werken, en op deze manier met files werken komt vrij  zelden
 voor. Vandaar dat file handles hier nogal  summier  aan  bod
 zullen komen.
 
-Nvdr.  Zie  ook  Sunrise  Special  #2,  de MSX-DOS  2 cursus 
-behandelt ook file handles, en dit komt bijna overeen met de 
+Nvdr.  Zie  ook  Sunrise  Special  #2,  de MSX-DOS  2 cursus
+behandelt ook file handles, en dit komt bijna overeen met de
 file handles in C.
 
-## W E R K E N   M E T   F I L E   H A N D L E S 
+## W E R K E N   M E T   F I L E   H A N D L E S
 
 Het openen van een file gaat als volgt:
 
-      open(naam, mode)
+```
+open(naam, mode)
+```
 
-Als parameters  hebben we 'naam' (een char *) en 'mode' (een 
-int).  De laatste moet de waarde 0 hebben als we een bestand 
-willen lezen,  1 om  te schrijven,  en 2 voor beide. Als het 
-openen  gelukt is geeft de functie een file-handle terug, zo 
+Als parameters  hebben we 'naam' (een char \*) en 'mode' (een
+int).  De laatste moet de waarde 0 hebben als we een bestand
+willen lezen,  1 om  te schrijven,  en 2 voor beide. Als het
+openen  gelukt is geeft de functie een file-handle terug, zo
 niet dan ontstaat de waarde ERROR (ofwel -1).
 
 Lezen en schrijven kan met de functies:
 
-      read(handle, buffer, aantal)
-      write(handle, buffer, aantal)
+```
+read(handle, buffer, aantal)
+write(handle, buffer, aantal)
+```
 
 De 'handle' moet  de  filehandle  van  een  correct  geopend
-bestand zijn, 'buffer' een char * naar een blok geheugen, en
+bestand zijn, 'buffer' een char \* naar een blok geheugen, en
 'aantal'  de  hoeveelheid  bytes  die  we  willen  lezen  of
 schrijven.  De  functie  geeft  het  daadwerkelijke   aantal
 gelezen of geschreven bytes terug, of -1 bij fouten.
 
 Na afloop sluiten we het bestand met:
 
-      close(handle)
+```
+close(handle)
+```
 
 Als alles goed ging krijgen we de waarde 0 terug, anders -1.
 
-
-## F I L E   P O I N T E R S 
+## F I L E   P O I N T E R S
 
 File pointers zijn inderdaad pointers, maar waar ze  precies
 naar 'pointen' gaat alleen het  filesysteem  wat  aan.  File
@@ -123,14 +124,13 @@ stdout  oftewel: standaard uitvoer, het beeldscherm.
 stderr  oftewel: standaard foutboodschap  uitvoer,  eveneens
       het beeldscherm.
 
-Functies zoals 'printf' sturen al hun uitvoer naar 'stdout', 
-weer andere  halen hun gegevens uit 'stdin'. Door de waarden 
-in  'stdin'  of  'stdout'  te  vervangen  door  andere  file 
-pointers  kunnen we  bijvoorbeeld zorgen  dat 'printf'  zijn 
+Functies zoals 'printf' sturen al hun uitvoer naar 'stdout',
+weer andere  halen hun gegevens uit 'stdin'. Door de waarden
+in  'stdin'  of  'stdout'  te  vervangen  door  andere  file
+pointers  kunnen we  bijvoorbeeld zorgen  dat 'printf'  zijn
 uitvoer op een ander apparaat doet.
 
-
-## B I N A I R E   F I L E S   E N   T E K S T F I L E S 
+## B I N A I R E   F I L E S   E N   T E K S T F I L E S
 
 Bij het openen van een file moeten we niet alleen kiezen  of
 we willen lezen of schrijven (of beide) maar ook of het  als
@@ -139,7 +139,7 @@ je  afvragen:  waarom  dit  onderscheid?  Tenslotte  is  het
 onderscheid tussen een rij bytes  en  een  rij  8-bit  ASCII
 karakters alleen een kwestie van interpretatie,  en  dat  is
 typisch een  zaak  voor  de  programmeur.  Toch  is  er  een
-onderscheid, en  dit hebben  we te danken (wijten?) aan UNIX 
+onderscheid, en  dit hebben  we te danken (wijten?) aan UNIX
 en CP/M.
 
 De ASCII code is oorspronkelijk ontworpen voor  gebruik  met
@@ -180,26 +180,30 @@ de lamp.) C houdt zich aan  deze  conventie,  en  geeft  bij
 tekstfiles een EOF zodra een  control-Z  wordt  gelezen,  of
 schrijft een control-Z bij het sluiten ervan.
 
-## G E B R U I K   V A N   F I L E - P O I N T E R S 
+## G E B R U I K   V A N   F I L E - P O I N T E R S
 
 In STDIO.H staat de typedefinitie van een file  -  die  heet
 FILE (met hoofdletters) - en  filepointer variabelen  kunnen
 we declareren met bijvoorbeeld:
 
-        FILE *een_file;
+```
+FILE *een_file;
+```
 
-Met de '*'  geven  we  aan  dat  het  een  pointer-variabele
+Met de '\*'  geven  we  aan  dat  het  een  pointer-variabele
 betreft. De variabele hebben we nodig om na het  openen  van
 een file de filepointer te kunnen opslaan; tenslotte  willen
 we het bestand later  nog  kunnen  lezen  of  schrijven,  en
 uiteindelijk  sluiten,  en  voor  al  die   acties   is   de
 filepointer nodig. Het openen gaat als volgt:
 
-        fopen(name, mode)
+```
+fopen(name, mode)
+```
 
-De functie-return is van het type FILE *, en als het  openen
+De functie-return is van het type FILE \*, en als het  openen
 mislukt krijgen we een NULL. Zowel "name"  als  "mode"  zijn
-van het type char *, en  wijzen  naar  strings.  Hierbij  is
+van het type char \*, en  wijzen  naar  strings.  Hierbij  is
 "name" de naam van het bestand en "mode" de manier waarop we
 het bestand willen gebruiken, wat kan zijn:
 
@@ -222,16 +226,16 @@ enzovoort.
 Helaas kennen niet alle systemen alle manieren van lezen  en
 schrijven; een minimum is echter wel "r", "w", "rb" en "wb".
 
-
-
-## L E Z E N   M E T   F I L E   P O I N T E R S 
+## L E Z E N   M E T   F I L E   P O I N T E R S
 
 Een typische manier om een bestand te openen  in  c  is  als
 volgt:
 
-      if ((een_file = fopen("help.txt", "r")) == NULL) {
-        printf("Helptekst niet op deze schijf!\n");
-        return; }
+```
+if ((een_file = fopen("help.txt", "r")) == NULL) {
+  printf("Helptekst niet op deze schijf!\n");
+  return; }
+```
 
 Hier onderbreken we dus de huidige functie op het moment dat
 een bestand niet beschikbaar blijkt  te  zijn,  en  als  het
@@ -246,9 +250,11 @@ Maar laten we ervan uitgaan  dat  het  bestand  geopend  kon
 worden. In dat geval kunnen we het file gaan lezen, en  daar
 zijn verschillende functies voor, zoals:
 
-      getc(filepointer)
-      fgetc(filepointer)
-      fgets(buffer, aantal, filepointer)
+```
+getc(filepointer)
+fgetc(filepointer)
+fgets(buffer, aantal, filepointer)
+```
 
 De functies 'getc' en 'fgetc'  doen  precies  hetzelfde,  al
 zijn er - officieel tenminste - intern een paar verschillen.
@@ -260,7 +266,8 @@ proberen te lezen na het einde van het bestand) niet in  een
 char kan worden doorgegeven.
 
 De functie 'fgets' leest een hele regel  tegelijk  (dus  t/m
-'\n') in 'buffer' (een char *) maar nooit meer dan  'aantal'
+'\n') in 'buffer' (een char \*) maar nooit meer dan  'aantal'
+
 - 1 karakters. Tevens wordt een afsluitende 0 toegevoegd. De
 functie geeft de waarde 'buffer' terug, tenzij er  een  fout
 is opgetreden, of voorbij het einde van  het  bestand  wordt
@@ -272,37 +279,44 @@ gaan.
 Omdat dit zo vaak voorkomt zijn er  bovendien  nog  de  twee
 functies
 
-      getchar()
-      gets(buffer, aantal)
+```
+getchar()
+gets(buffer, aantal)
+```
 
 Deze zijn precies gelijk aan respectievelijk:
 
-      getc(stdin)
-      fgets(buffer, aantal, stdin)
+```
+getc(stdin)
+fgets(buffer, aantal, stdin)
+```
 
 Na afloop moeten we een file sluiten met
 
-      fclose(filepointer)
+```
+fclose(filepointer)
+```
 
 Ging  alles  goed  dan  krijgen  we  0  terug,  anders  EOF.
 Overigens zullen bij het beeindigen van een  programma  alle
 nog open files automatisch gesloten worden.
 
-
-## S C H R I J V E N   M E T   F I L E   P O I N T E R S 
+## S C H R I J V E N   M E T   F I L E   P O I N T E R S
 
 Voor het schrijven naar een file kunnen we van  de  volgende
 functies gebruik maken:
 
-      putc(karakter, filepointer)
-      fputc(karakter, filepointer)
-      fputs(string, filepointer)
-      fprintf(filepointer, ...)
+```
+putc(karakter, filepointer)
+fputc(karakter, filepointer)
+fputs(string, filepointer)
+fprintf(filepointer, ...)
+```
 
 Met 'putc' of 'fputc' schrijven we een 'karakter' (een char)
 naar een file. We krijgen EOF terug bij een fout, en  anders
 0. Darentegen schrijft 'fputs' alle karakters  van  'string'
-(een  char  *)  tegelijk  weg,  met  uitzondering   van   de
+(een  char  \*)  tegelijk  weg,  met  uitzondering   van   de
 afsluitende 0. Bij  deze  functie  krijgen  we  geen  waarde
 terug.  Tenslotte  'fprintf'  doet  precies  hetzelfde   als
 'printf', alleen schrijft deze functie naar een file. De ...
@@ -312,25 +326,30 @@ teruggegeven..
 
 De functies
 
-      putchar(karakter)
-      puts(string)
+```
+putchar(karakter)
+puts(string)
+```
 
 komen overeen met respectievelijk:
 
-      putc(karakter, stdout)
-      fputs(string, stdout)
-
+```
+putc(karakter, stdout)
+fputs(string, stdout)
+```
 
 Ook na schrijven moet een bestand worden gesloten.
 
 Als laatste een functie  die  eigenlijk  overal  buitenvalt,
 namelijk:
 
-      unlink(filenaam)
+```
+unlink(filenaam)
+```
 
 Hiermee kan een file 'filenaam' gewist worden. Deze  functie
 is zeer gevaarlijk, omdat (meestal) ook  wildcards  ('?'  of
-'*') zijn toegestaan, en een fout in het programma kan  hier
+'\*') zijn toegestaan, en een fout in het programma kan  hier
 wel heel vervelende gevolgen hebben.  Bij  succes  wordt  de
 waarde 0 teruggegeven, anders -1.
 
@@ -340,13 +359,12 @@ wordt  uit  de  directory  van  de  huidige   gebruiker   de
 referentie ('link') naar het file gehaald, en het file  zelf
 wordt pas gewist als alle referenties ernaar verdwenen zijn.
 
+## 2 . 3   W A T   N I E T   A A N   B O D   K W A M . . .
 
-## 2 . 3   W A T   N I E T   A A N   B O D   K W A M . . . 
-
-In de officiâle C-standaard  bestaan  nog  een  hoop  andere
+In de officiële C-standaard  bestaan  nog  een  hoop  andere
 functies met  files.  Een  aantal  ervan  (zoals  'seek'  en
 'tell') kunnen door de meeste C-compilers voor de  Z80  niet
-op de juiste wijze worden  geãmplementeerd  omdat  het  type
+op de juiste wijze worden  geïmplementeerd  omdat  het  type
 'long'  ontbreekt.  Andere  functies  ontbreken  vanwege  de
 verschillen tussen UNIX en CP/M  dan  wel  MSX-DOS.  Sommige
 ontbreken gewoon omdat men  het  blijkbaar  niet  de  moeite
@@ -356,9 +374,7 @@ al het grootste deel van de standaardbibliotheken in beslag.
 Wie  meer  wil   weten   moet   de   documentatie   van   de
 desbetreffende compiler eens goed doorlezen.
 
-
-## E E N   V O O R B E E L D   
-
+## E E N   V O O R B E E L D
 
 Het aantal woorden in een file.
 
@@ -383,7 +399,7 @@ weliswaar over de dertiger en veertiger  jaren,  maar  zelfs
 dan is wel duidelijk dat de schrijverij voor de meesten niet
 meer kon zijn dan een liefhebberij. Voor Asimov zelf  duurde
 het tot in de jaren vijftig  voor  hij  full-time  schrijver
-werd, en tegen die tijd had hij al een carriäre als chemicus
+werd, en tegen die tijd had hij al een carrière als chemicus
 achter de rug.
 
 ```
@@ -418,7 +434,7 @@ achter de rug.
                                                           
     return teller;                                        
   }  
-```                            
+```
 
 Allereerst wordt geprobeerd het file te openen, en  als  dat
 mislukt wordt de waarde  -1  teruggegeven.  Daarna  kan  het
@@ -461,4 +477,3 @@ programmaatjes in te kunnen schrijven. Dus  hou  vol,  zelfs
 als je denkt: "C is a harsh mistress!"
 
 Robert Amesz
-        
